@@ -47,6 +47,11 @@ if(BUILD_TESTING)
     add_executable(unishop_spec_tests tests/test_spec.c)
     target_link_libraries(unishop_spec_tests PRIVATE unishop)
     add_test(NAME unishop_spec_tests COMMAND unishop_spec_tests)
+
+    # 8 table-driven наборов: границы, матрица переходов и разбор строк.
+    add_executable(unishop_table_tests tests/test_table.c)
+    target_link_libraries(unishop_table_tests PRIVATE unishop)
+    add_test(NAME unishop_table_tests COMMAND unishop_table_tests)
 endif()
 
 if(BUILD_FUZZERS)

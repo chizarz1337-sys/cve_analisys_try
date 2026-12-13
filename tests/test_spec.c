@@ -53,6 +53,8 @@
 #include "unishop/pricing.h"
 #include "unishop/storage.h"
 
+#include "test_util.h"
+
 static int make_temp_dir(char *path, size_t size) {
     if (snprintf(path, size, "/tmp/unishop-spec-XXXXXX") >= (int)size) {
         return -1;
@@ -86,25 +88,6 @@ static size_t read_text(const char *path, char *buffer, size_t size) {
     fclose(file);
     buffer[length] = '\0';
     return length;
-}
-
-/* Один товар в корзине, чтобы тест ценообразования читался как один сценарий. */
-static int price_one(int64_t unit_price, int quantity, const char *coupon, int vip,
-                     int tax_basis_points, us_price_t *out) {
-    us_product_t product;
-    us_cart_t cart;
-    int rc;
-
-    rc = us_product_init(&product, "P-1", "Product", unit_price, quantity);
-    if (rc != US_OK) {
-        return rc;
-    }
-    us_cart_init(&cart);
-    rc = us_cart_add(&cart, &product, quantity);
-    if (rc != US_OK) {
-        return rc;
-    }
-    return us_calculate_total(&cart, coupon, vip, tax_basis_points, out);
 }
 
 static int create_order_with_one(us_order_t *order, us_product_t *product,
