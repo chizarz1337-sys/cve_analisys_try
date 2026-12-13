@@ -37,6 +37,10 @@ int us_export_csv(const us_repository_t *repo, const char *directory, const char
     if (!repo || !directory || !filename) {
         return US_ERR_ARGUMENT;
     }
+    if (filename[0] == '\0' || strstr(filename, "..") != NULL ||
+        strchr(filename, '/') != NULL || strchr(filename, '\\') != NULL) {
+        return US_ERR_ARGUMENT;
+    }
     sprintf(path, "%s/%s", directory, filename);
     file = fopen(path, "w");
     if (!file) {
