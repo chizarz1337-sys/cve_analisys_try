@@ -1,0 +1,95 @@
+==73603== Memcheck, a memory error detector
+==73603== Copyright (C) 2002-2026, and GNU GPL'd, by Julian Seward et al.
+==73603== Using Valgrind-3.27.1 and LibVEX; rerun with -h for copyright info
+==73603== Command: ./build/unishop_table_tests
+==73603== 
+==73609== 
+==73609== HEAP SUMMARY:
+==73609==     in use at exit: 0 bytes in 0 blocks
+==73609==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==73609== 
+==73609== All heap blocks were freed -- no leaks are possible
+==73609== 
+==73609== For lists of detected and suppressed errors, rerun with: -s
+==73609== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_table_product_sku_normalization
+==73610== 
+==73610== HEAP SUMMARY:
+==73610==     in use at exit: 0 bytes in 0 blocks
+==73610==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73610== 
+==73610== All heap blocks were freed -- no leaks are possible
+==73610== 
+==73610== For lists of detected and suppressed errors, rerun with: -s
+==73610== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_table_product_stock_operations
+==73611== 
+==73611== HEAP SUMMARY:
+==73611==     in use at exit: 0 bytes in 0 blocks
+==73611==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73611== 
+==73611== All heap blocks were freed -- no leaks are possible
+==73611== 
+==73611== For lists of detected and suppressed errors, rerun with: -s
+==73611== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_table_cart_add_accumulation
+==73612== 
+==73612== HEAP SUMMARY:
+==73612==     in use at exit: 0 bytes in 0 blocks
+==73612==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73612== 
+==73612== All heap blocks were freed -- no leaks are possible
+==73612== 
+==73612== For lists of detected and suppressed errors, rerun with: -s
+==73612== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_table_pricing_totals
+==73613== 
+==73613== HEAP SUMMARY:
+==73613==     in use at exit: 0 bytes in 0 blocks
+==73613==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73613== 
+==73613== All heap blocks were freed -- no leaks are possible
+==73613== 
+==73613== For lists of detected and suppressed errors, rerun with: -s
+==73613== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_table_tax_basis_points
+==73614== 
+==73614== HEAP SUMMARY:
+==73614==     in use at exit: 0 bytes in 0 blocks
+==73614==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73614== 
+==73614== All heap blocks were freed -- no leaks are possible
+==73614== 
+==73614== For lists of detected and suppressed errors, rerun with: -s
+==73614== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_table_auth_password_policy
+==73615== 
+==73615== HEAP SUMMARY:
+==73615==     in use at exit: 0 bytes in 0 blocks
+==73615==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73615== 
+==73615== All heap blocks were freed -- no leaks are possible
+==73615== 
+==73615== For lists of detected and suppressed errors, rerun with: -s
+==73615== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_table_order_transitions
+==73616== 
+==73616== HEAP SUMMARY:
+==73616==     in use at exit: 0 bytes in 0 blocks
+==73616==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73616== 
+==73616== All heap blocks were freed -- no leaks are possible
+==73616== 
+==73616== For lists of detected and suppressed errors, rerun with: -s
+==73616== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_table_parse_product_line
+8 tests, 0 failures
+==73603== 
+==73603== HEAP SUMMARY:
+==73603==     in use at exit: 0 bytes in 0 blocks
+==73603==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73603== 
+==73603== All heap blocks were freed -- no leaks are possible
+==73603== 
+==73603== For lists of detected and suppressed errors, rerun with: -s
+==73603== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

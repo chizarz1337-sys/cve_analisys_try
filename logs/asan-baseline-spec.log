@@ -1,0 +1,169 @@
+/tmp/unishop-baseline/tests/test_spec.c:109: assertion failed: (long long)(US_ERR_ARGUMENT) == (long long)(us_product_init(&product, "", "A", 100, 1))
+[FAIL] test_product_init_rejects_malformed_input
+/tmp/unishop-baseline/tests/test_spec.c:119: assertion failed: (long long)(US_OK) == (long long)(us_product_reserve(&product, 3))
+[FAIL] test_product_reserve_stock_boundary
+/tmp/unishop-baseline/tests/test_spec.c:133: assertion failed: (long long)(US_ERR_ARGUMENT) == (long long)(us_product_release(&product, -3))
+[FAIL] test_product_release_rejects_negative_quantity
+/tmp/unishop-baseline/tests/test_spec.c:148: assertion failed: (long long)(5) == (long long)(cart.lines[0].quantity)
+[FAIL] test_cart_add_accumulates_same_sku
+/tmp/unishop-baseline/src/cart.c:22:5: runtime error: index 16 out of bounds for type 'us_cart_line_t[16]'
+    #0 0x0000004f8237 in us_cart_add /tmp/unishop-baseline/src/cart.c:22:30
+    #1 0x0000004eed32 in test_cart_rejects_overflowing_capacity /tmp/unishop-baseline/tests/test_spec.c
+    #2 0x0000004ed23f in main /tmp/unishop-baseline/tests/test_spec.c:603:12
+    #3 0x7f98b3485680 in __libc_start_call_main (/lib64/libc.so.6+0x3680) (BuildId: 85075e2ae2e13352a1413d41c327dacf6461526c)
+    #4 0x7f98b3485797 in __libc_start_main@GLIBC_2.2.5 (/lib64/libc.so.6+0x3797) (BuildId: 85075e2ae2e13352a1413d41c327dacf6461526c)
+    #5 0x000000400764 in _start (/tmp/unishop-baseline/build-san/unishop_spec_tests+0x400764) (BuildId: 628d2d4df15258c93792cc4e67f82fc874db9316)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /tmp/unishop-baseline/src/cart.c:22:5 
+[FAIL] test_cart_rejects_overflowing_capacity (signal 6)
+/tmp/unishop-baseline/tests/test_spec.c:179: assertion failed: (long long)(3000000000LL) == (long long)(us_cart_subtotal(&cart))
+[FAIL] test_cart_subtotal_uses_wide_arithmetic
+/tmp/unishop-baseline/tests/test_spec.c:193: assertion failed: (long long)(1000) == (long long)(price.discount)
+[FAIL] test_pricing_save10_threshold
+/tmp/unishop-baseline/tests/test_spec.c:202: assertion failed: (long long)(300) == (long long)(price.discount)
+[FAIL] test_pricing_fixed5_never_negative
+/tmp/unishop-baseline/tests/test_spec.c:212: assertion failed: (long long)(2900) == (long long)(price.discount)
+[FAIL] test_pricing_vip_applies_after_coupon
+/tmp/unishop-baseline/tests/test_spec.c:222: assertion failed: (long long)(3600) == (long long)(price.tax)
+[FAIL] test_pricing_tax_after_discounts
+/tmp/unishop-baseline/tests/test_spec.c:235: assertion failed: (long long)(0) == (long long)(price.shipping)
+[FAIL] test_pricing_free_shipping_threshold
+/tmp/unishop-baseline/tests/test_spec.c:252: assertion failed: (long long)(US_ERR_ARGUMENT) == (long long)(us_auth_register(&auth, "letters", "abcdefghi", "s@example.com"))
+[FAIL] test_auth_password_policy_boundary
+/tmp/unishop-baseline/tests/test_spec.c:267: assertion failed: mt_actual_str_ != NULL && strcmp(("alice"), mt_actual_str_) == 0
+[FAIL] test_auth_username_normalized_and_unique
+bad password: wrongpass
+bad password: wrongpass
+bad password: wrongpass
+bad password: wrongpass
+bad password: wrongpass
+/tmp/unishop-baseline/tests/test_spec.c:287: assertion failed: (long long)(US_ERR_AUTH) == (long long)(us_auth_login(&auth, "bob", "Secret123", now))
+[FAIL] test_auth_lockout_after_five_failures
+/tmp/unishop-baseline/tests/test_spec.c:315: assertion failed: (long long)(US_ERR_AUTH) == (long long)(us_auth_reset_password(&auth, "dave", token, "Other12345", 20))
+[FAIL] test_auth_reset_token_single_use_and_expiry
+/tmp/unishop-baseline/tests/test_spec.c:339: assertion failed: (long long)(US_ERR_RANGE) == (long long)(us_auth_issue_reset(&auth, "erin", 0, buffer.token, sizeof(buffer.token)))
+[FAIL] test_auth_reset_token_respects_buffer_size
+[PASS] test_order_legal_transitions
+/tmp/unishop-baseline/tests/test_spec.c:379: assertion failed: (long long)(US_ERR_STATE) == (long long)(us_order_ship(&order))
+[FAIL] test_order_forbidden_transitions
+/tmp/unishop-baseline/tests/test_spec.c:413: assertion failed: (long long)(5) == (long long)(a.stock)
+[FAIL] test_order_rolls_back_on_reservation_failure
+/tmp/unishop-baseline/tests/test_spec.c:448: assertion failed: (long long)(US_ERR_FORMAT) == (long long)(rc)
+[FAIL] test_storage_rejects_corrupted_file
+=================================================================
+==75612==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7b98b16f0df8 at pc 0x0000004a44a2 bp 0x7fffe8938df0 sp 0x7fffe89385b0
+WRITE of size 96 at 0x7b98b16f0df8 thread T0
+    #0 0x0000004a44a1 in __asan_memcpy (/tmp/unishop-baseline/build-san/unishop_spec_tests+0x4a44a1) (BuildId: 628d2d4df15258c93792cc4e67f82fc874db9316)
+    #1 0x0000004fb613 in us_repository_search /tmp/unishop-baseline/src/storage.c:48:32
+    #2 0x0000004f59df in test_storage_search_respects_capacity /tmp/unishop-baseline/tests/test_spec.c:476:13
+    #3 0x0000004ed5bf in main /tmp/unishop-baseline/tests/test_spec.c:623:12
+    #4 0x7f98b3485680 in __libc_start_call_main (/lib64/libc.so.6+0x3680) (BuildId: 85075e2ae2e13352a1413d41c327dacf6461526c)
+    #5 0x7f98b3485797 in __libc_start_main@GLIBC_2.2.5 (/lib64/libc.so.6+0x3797) (BuildId: 85075e2ae2e13352a1413d41c327dacf6461526c)
+    #6 0x000000400764 in _start (/tmp/unishop-baseline/build-san/unishop_spec_tests+0x400764) (BuildId: 628d2d4df15258c93792cc4e67f82fc874db9316)
+
+Address 0x7b98b16f0df8 is located in stack of thread T0 at offset 3576 in frame
+    #0 0x0000004f57a7 in test_storage_search_respects_capacity /tmp/unishop-baseline/tests/test_spec.c:454
+
+  This frame has 3 object(s):
+    [32, 3112) 'repo' (line 455)
+    [3248, 3344) 'product' (line 456)
+    [3376, 3576) 'results' (line 457) <== Memory access at offset 3576 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/tmp/unishop-baseline/build-san/unishop_spec_tests+0x4a44a1) (BuildId: 628d2d4df15258c93792cc4e67f82fc874db9316) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x7b98b16f0b00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b98b16f0b80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b98b16f0c00: 00 00 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2
+  0x7b98b16f0c80: f2 f2 f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00
+  0x7b98b16f0d00: 00 00 f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00
+=>0x7b98b16f0d80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00[f3]
+  0x7b98b16f0e00: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x7b98b16f0e80: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x7b98b16f0f00: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x7b98b16f0f80: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x7b98b16f1000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==75612==ABORTING
+[FAIL] test_storage_search_respects_capacity (signal 6)
+=================================================================
+==75614==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7b98b13f0480 at pc 0x0000004a44a2 bp 0x7fffe8938dd0 sp 0x7fffe8938590
+WRITE of size 133 at 0x7b98b13f0480 thread T0
+    #0 0x0000004a44a1 in __asan_memcpy (/tmp/unishop-baseline/build-san/unishop_spec_tests+0x4a44a1) (BuildId: 628d2d4df15258c93792cc4e67f82fc874db9316)
+    #1 0x0000004fc226 in us_parse_product_line /tmp/unishop-baseline/src/files.c:47:5
+    #2 0x0000004f61ba in test_files_parse_rejects_oversized_line /tmp/unishop-baseline/tests/test_spec.c:502:22
+    #3 0x0000004ed5f7 in main /tmp/unishop-baseline/tests/test_spec.c:625:12
+    #4 0x7f98b3485680 in __libc_start_call_main (/lib64/libc.so.6+0x3680) (BuildId: 85075e2ae2e13352a1413d41c327dacf6461526c)
+    #5 0x7f98b3485797 in __libc_start_main@GLIBC_2.2.5 (/lib64/libc.so.6+0x3797) (BuildId: 85075e2ae2e13352a1413d41c327dacf6461526c)
+    #6 0x000000400764 in _start (/tmp/unishop-baseline/build-san/unishop_spec_tests+0x400764) (BuildId: 628d2d4df15258c93792cc4e67f82fc874db9316)
+
+Address 0x7b98b13f0480 is located in stack of thread T0 at offset 128 in frame
+    #0 0x0000004fc0f7 in us_parse_product_line /tmp/unishop-baseline/src/files.c:38
+
+  This frame has 5 object(s):
+    [32, 128) 'buffer' (line 39)
+    [160, 176) 'sku' (line 40) <== Memory access at offset 128 partially underflows this variable
+    [192, 256) 'name' (line 41) <== Memory access at offset 128 partially underflows this variable
+    [288, 296) 'price' (line 42)
+    [320, 324) 'stock' (line 43)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/tmp/unishop-baseline/build-san/unishop_spec_tests+0x4a44a1) (BuildId: 628d2d4df15258c93792cc4e67f82fc874db9316) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x7b98b13f0200: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7b98b13f0280: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7b98b13f0300: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7b98b13f0380: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7b98b13f0400: f1 f1 f1 f1 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7b98b13f0480:[f2]f2 f2 f2 00 00 f2 f2 00 00 00 00 00 00 00 00
+  0x7b98b13f0500: f2 f2 f2 f2 00 f2 f2 f2 04 f3 f3 f3 f3 f3 f3 f3
+  0x7b98b13f0580: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x7b98b13f0600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b98b13f0680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b98b13f0700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==75614==ABORTING
+[FAIL] test_files_parse_rejects_oversized_line (signal 6)
+/tmp/unishop-baseline/tests/test_spec.c:529: assertion failed: strstr(content, "\n=") == NULL
+[FAIL] test_files_csv_neutralizes_formulas_and_quotes
+/tmp/unishop-baseline/tests/test_spec.c:560: assertion failed: (long long)(US_ERR_ARGUMENT) == (long long)(rc)
+[FAIL] test_files_export_rejects_path_traversal
+/tmp/unishop-baseline/tests/test_spec.c:591: assertion failed: !marker_exists
+[FAIL] test_files_backup_does_not_invoke_shell
+25 tests, 24 failures

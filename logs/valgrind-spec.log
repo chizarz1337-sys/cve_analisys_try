@@ -1,0 +1,275 @@
+==73503== Memcheck, a memory error detector
+==73503== Copyright (C) 2002-2026, and GNU GPL'd, by Julian Seward et al.
+==73503== Using Valgrind-3.27.1 and LibVEX; rerun with -h for copyright info
+==73503== Command: ./build/unishop_spec_tests
+==73503== 
+==73510== 
+==73510== HEAP SUMMARY:
+==73510==     in use at exit: 0 bytes in 0 blocks
+==73510==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==73510== 
+==73510== All heap blocks were freed -- no leaks are possible
+==73510== 
+==73510== For lists of detected and suppressed errors, rerun with: -s
+==73510== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_product_init_rejects_malformed_input
+==73511== 
+==73511== HEAP SUMMARY:
+==73511==     in use at exit: 0 bytes in 0 blocks
+==73511==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73511== 
+==73511== All heap blocks were freed -- no leaks are possible
+==73511== 
+==73511== For lists of detected and suppressed errors, rerun with: -s
+==73511== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_product_reserve_stock_boundary
+==73512== 
+==73512== HEAP SUMMARY:
+==73512==     in use at exit: 0 bytes in 0 blocks
+==73512==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73512== 
+==73512== All heap blocks were freed -- no leaks are possible
+==73512== 
+==73512== For lists of detected and suppressed errors, rerun with: -s
+==73512== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_product_release_rejects_negative_quantity
+==73513== 
+==73513== HEAP SUMMARY:
+==73513==     in use at exit: 0 bytes in 0 blocks
+==73513==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73513== 
+==73513== All heap blocks were freed -- no leaks are possible
+==73513== 
+==73513== For lists of detected and suppressed errors, rerun with: -s
+==73513== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_cart_add_accumulates_same_sku
+==73514== 
+==73514== HEAP SUMMARY:
+==73514==     in use at exit: 0 bytes in 0 blocks
+==73514==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73514== 
+==73514== All heap blocks were freed -- no leaks are possible
+==73514== 
+==73514== For lists of detected and suppressed errors, rerun with: -s
+==73514== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_cart_rejects_overflowing_capacity
+==73515== 
+==73515== HEAP SUMMARY:
+==73515==     in use at exit: 0 bytes in 0 blocks
+==73515==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73515== 
+==73515== All heap blocks were freed -- no leaks are possible
+==73515== 
+==73515== For lists of detected and suppressed errors, rerun with: -s
+==73515== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_cart_subtotal_uses_wide_arithmetic
+==73516== 
+==73516== HEAP SUMMARY:
+==73516==     in use at exit: 0 bytes in 0 blocks
+==73516==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73516== 
+==73516== All heap blocks were freed -- no leaks are possible
+==73516== 
+==73516== For lists of detected and suppressed errors, rerun with: -s
+==73516== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_pricing_save10_threshold
+==73517== 
+==73517== HEAP SUMMARY:
+==73517==     in use at exit: 0 bytes in 0 blocks
+==73517==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73517== 
+==73517== All heap blocks were freed -- no leaks are possible
+==73517== 
+==73517== For lists of detected and suppressed errors, rerun with: -s
+==73517== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_pricing_fixed5_never_negative
+==73518== 
+==73518== HEAP SUMMARY:
+==73518==     in use at exit: 0 bytes in 0 blocks
+==73518==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73518== 
+==73518== All heap blocks were freed -- no leaks are possible
+==73518== 
+==73518== For lists of detected and suppressed errors, rerun with: -s
+==73518== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_pricing_vip_applies_after_coupon
+==73519== 
+==73519== HEAP SUMMARY:
+==73519==     in use at exit: 0 bytes in 0 blocks
+==73519==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73519== 
+==73519== All heap blocks were freed -- no leaks are possible
+==73519== 
+==73519== For lists of detected and suppressed errors, rerun with: -s
+==73519== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_pricing_tax_after_discounts
+==73523== 
+==73523== HEAP SUMMARY:
+==73523==     in use at exit: 0 bytes in 0 blocks
+==73523==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73523== 
+==73523== All heap blocks were freed -- no leaks are possible
+==73523== 
+==73523== For lists of detected and suppressed errors, rerun with: -s
+==73523== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_pricing_free_shipping_threshold
+bad password: wrongpass
+==73524== 
+==73524== HEAP SUMMARY:
+==73524==     in use at exit: 0 bytes in 0 blocks
+==73524==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73524== 
+==73524== All heap blocks were freed -- no leaks are possible
+==73524== 
+==73524== For lists of detected and suppressed errors, rerun with: -s
+==73524== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_auth_password_policy_boundary
+==73525== 
+==73525== HEAP SUMMARY:
+==73525==     in use at exit: 0 bytes in 0 blocks
+==73525==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73525== 
+==73525== All heap blocks were freed -- no leaks are possible
+==73525== 
+==73525== For lists of detected and suppressed errors, rerun with: -s
+==73525== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_auth_username_normalized_and_unique
+bad password: wrongpass
+bad password: wrongpass
+bad password: wrongpass
+bad password: wrongpass
+bad password: wrongpass
+bad password: wrongpass
+bad password: wrongpass
+bad password: wrongpass
+bad password: wrongpass
+==73526== 
+==73526== HEAP SUMMARY:
+==73526==     in use at exit: 0 bytes in 0 blocks
+==73526==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73526== 
+==73526== All heap blocks were freed -- no leaks are possible
+==73526== 
+==73526== For lists of detected and suppressed errors, rerun with: -s
+==73526== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_auth_lockout_after_five_failures
+==73527== 
+==73527== HEAP SUMMARY:
+==73527==     in use at exit: 0 bytes in 0 blocks
+==73527==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73527== 
+==73527== All heap blocks were freed -- no leaks are possible
+==73527== 
+==73527== For lists of detected and suppressed errors, rerun with: -s
+==73527== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_auth_reset_token_single_use_and_expiry
+==73535== 
+==73535== HEAP SUMMARY:
+==73535==     in use at exit: 0 bytes in 0 blocks
+==73535==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73535== 
+==73535== All heap blocks were freed -- no leaks are possible
+==73535== 
+==73535== For lists of detected and suppressed errors, rerun with: -s
+==73535== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_auth_reset_token_respects_buffer_size
+==73536== 
+==73536== HEAP SUMMARY:
+==73536==     in use at exit: 0 bytes in 0 blocks
+==73536==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73536== 
+==73536== All heap blocks were freed -- no leaks are possible
+==73536== 
+==73536== For lists of detected and suppressed errors, rerun with: -s
+==73536== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_order_legal_transitions
+==73537== 
+==73537== HEAP SUMMARY:
+==73537==     in use at exit: 0 bytes in 0 blocks
+==73537==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73537== 
+==73537== All heap blocks were freed -- no leaks are possible
+==73537== 
+==73537== For lists of detected and suppressed errors, rerun with: -s
+==73537== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_order_forbidden_transitions
+==73538== 
+==73538== HEAP SUMMARY:
+==73538==     in use at exit: 0 bytes in 0 blocks
+==73538==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73538== 
+==73538== All heap blocks were freed -- no leaks are possible
+==73538== 
+==73538== For lists of detected and suppressed errors, rerun with: -s
+==73538== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_order_rolls_back_on_reservation_failure
+==73539== 
+==73539== HEAP SUMMARY:
+==73539==     in use at exit: 0 bytes in 0 blocks
+==73539==   total heap usage: 7 allocs, 7 frees, 17,800 bytes allocated
+==73539== 
+==73539== All heap blocks were freed -- no leaks are possible
+==73539== 
+==73539== For lists of detected and suppressed errors, rerun with: -s
+==73539== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_storage_rejects_corrupted_file
+==73540== 
+==73540== HEAP SUMMARY:
+==73540==     in use at exit: 0 bytes in 0 blocks
+==73540==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73540== 
+==73540== All heap blocks were freed -- no leaks are possible
+==73540== 
+==73540== For lists of detected and suppressed errors, rerun with: -s
+==73540== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_storage_search_respects_capacity
+==73541== 
+==73541== HEAP SUMMARY:
+==73541==     in use at exit: 0 bytes in 0 blocks
+==73541==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73541== 
+==73541== All heap blocks were freed -- no leaks are possible
+==73541== 
+==73541== For lists of detected and suppressed errors, rerun with: -s
+==73541== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_files_parse_rejects_oversized_line
+==73542== 
+==73542== HEAP SUMMARY:
+==73542==     in use at exit: 0 bytes in 0 blocks
+==73542==   total heap usage: 5 allocs, 5 frees, 13,232 bytes allocated
+==73542== 
+==73542== All heap blocks were freed -- no leaks are possible
+==73542== 
+==73542== For lists of detected and suppressed errors, rerun with: -s
+==73542== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_files_csv_neutralizes_formulas_and_quotes
+==73543== 
+==73543== HEAP SUMMARY:
+==73543==     in use at exit: 0 bytes in 0 blocks
+==73543==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73543== 
+==73543== All heap blocks were freed -- no leaks are possible
+==73543== 
+==73543== For lists of detected and suppressed errors, rerun with: -s
+==73543== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_files_export_rejects_path_traversal
+==73544== 
+==73544== HEAP SUMMARY:
+==73544==     in use at exit: 0 bytes in 0 blocks
+==73544==   total heap usage: 5 allocs, 5 frees, 9,608 bytes allocated
+==73544== 
+==73544== All heap blocks were freed -- no leaks are possible
+==73544== 
+==73544== For lists of detected and suppressed errors, rerun with: -s
+==73544== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_files_backup_does_not_invoke_shell
+25 tests, 0 failures
+==73503== 
+==73503== HEAP SUMMARY:
+==73503==     in use at exit: 0 bytes in 0 blocks
+==73503==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==73503== 
+==73503== All heap blocks were freed -- no leaks are possible
+==73503== 
+==73503== For lists of detected and suppressed errors, rerun with: -s
+==73503== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
