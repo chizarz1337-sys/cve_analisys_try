@@ -1,2 +1,5 @@
 *.docx
 *.md
+build*/
+coverage/
+corpus/

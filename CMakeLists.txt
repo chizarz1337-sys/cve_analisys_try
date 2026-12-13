@@ -41,6 +41,12 @@ if(BUILD_TESTING)
     add_executable(unishop_tests tests/test_main.c)
     target_link_libraries(unishop_tests PRIVATE unishop)
     add_test(NAME unishop_tests COMMAND unishop_tests)
+
+    # Спецификационные тесты этапа 3.2.1: на исходной версии часть из них
+    # обязана падать, фиксируя обнаруженные дефекты.
+    add_executable(unishop_spec_tests tests/test_spec.c)
+    target_link_libraries(unishop_spec_tests PRIVATE unishop)
+    add_test(NAME unishop_spec_tests COMMAND unishop_spec_tests)
 endif()
 
 if(BUILD_FUZZERS)
