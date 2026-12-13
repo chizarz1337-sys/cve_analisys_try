@@ -2,6 +2,10 @@
 
 #include <string.h>
 
+static int64_t round_half_up(int64_t numerator, int64_t denominator) {
+    return (numerator + denominator / 2) / denominator;
+}
+
 int us_calculate_total(const us_cart_t *cart, const char *coupon, int vip,
                        int tax_basis_points, us_price_t *out) {
     int64_t discounted;
@@ -16,7 +20,8 @@ int us_calculate_total(const us_cart_t *cart, const char *coupon, int vip,
         out->discount = out->subtotal < 500 ? out->subtotal : 500;
     }
     if (vip) {
-        out->discount += out->subtotal / 20;
+        int64_t base = out->subtotal - out->discount;
+        out->discount += round_half_up(base * 5, 100);
     }
     discounted = out->subtotal - out->discount;
     out->tax = out->subtotal * tax_basis_points / 10000;
