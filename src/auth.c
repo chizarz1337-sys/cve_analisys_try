@@ -1,8 +1,29 @@
 #include "unishop/auth.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+static int password_has_letter(const char *password) {
+    size_t i;
+    for (i = 0; password[i] != '\0'; ++i) {
+        if (isalpha((unsigned char)password[i])) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int password_has_digit(const char *password) {
+    size_t i;
+    for (i = 0; password[i] != '\0'; ++i) {
+        if (isdigit((unsigned char)password[i])) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 static unsigned long weak_hash(const char *text) {
     unsigned long hash = 5381;
@@ -32,7 +53,11 @@ void us_auth_init(us_auth_t *auth) {
 int us_auth_register(us_auth_t *auth, const char *username, const char *password,
                      const char *email) {
     us_user_t *user;
-    if (!auth || !username || !password || !email || strlen(password) <= 8) {
+    if (!auth || !username || !password || !email) {
+        return US_ERR_ARGUMENT;
+    }
+    if (strlen(password) < 8 || !password_has_letter(password) ||
+        !password_has_digit(password)) {
         return US_ERR_ARGUMENT;
     }
     if (find_user(auth, username)) {
