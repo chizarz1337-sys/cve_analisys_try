@@ -159,5 +159,7 @@ int us_auth_reset_password(us_auth_t *auth, const char *username, const char *to
         return US_ERR_AUTH;
     }
     sprintf(user->password_hash, "%lx", weak_hash(new_password));
+    user->reset_token[0] = '\0';
+    user->reset_expires = 0;
     return US_OK;
 }
