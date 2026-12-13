@@ -10,12 +10,12 @@ static int csv_field_needs_quotes(const char *value) {
 
 static void write_csv_field(FILE *file, const char *value) {
     const char *prefix = "";
-    size_t i;
 
     if (value[0] == '=' || value[0] == '+' || value[0] == '-' || value[0] == '@') {
         prefix = "'";
     }
     if (prefix[0] != '\0' || csv_field_needs_quotes(value)) {
+        size_t i;
         fputc('"', file);
         fputs(prefix, file);
         for (i = 0; value[i] != '\0'; ++i) {

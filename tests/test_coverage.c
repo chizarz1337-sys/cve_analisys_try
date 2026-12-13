@@ -405,7 +405,7 @@ static void test_coverage_storage_operations(void) {
     us_product_t first;
     us_product_t second;
     us_product_t update;
-    us_product_t *found_ptr;
+    const us_product_t *found_ptr;
     us_product_t results[2];
     size_t found_count;
 
