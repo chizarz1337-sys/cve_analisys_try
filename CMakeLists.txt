@@ -10,6 +10,10 @@ option(ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
 option(ENABLE_COVERAGE "Enable GCC coverage instrumentation" OFF)
 option(BUILD_FUZZERS "Build libFuzzer target with Clang" OFF)
 
+if(ENABLE_COVERAGE)
+    add_compile_definitions(UNISHOP_COVERAGE=1)
+endif()
+
 add_library(unishop
     src/product.c
     src/cart.c

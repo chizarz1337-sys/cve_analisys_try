@@ -13,6 +13,18 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+/*
+ * В coverage-сборке дочерний тестовый процесс завершается через _exit(),
+ * который обходит atexit-обработчики gcov. Поэтому счётчики сбрасываем явно.
+ * В обычных сборках макрос раскрывается в no-op, символ libgcov не нужен.
+ */
+#if defined(UNISHOP_COVERAGE)
+void __gcov_dump(void);
+#define MT_GCOV_DUMP() __gcov_dump()
+#else
+#define MT_GCOV_DUMP() ((void)0)
+#endif
+
 static int mt_failures = 0;
 static int mt_tests = 0;
 static const char *mt_filter = NULL;
@@ -56,6 +68,7 @@ static const char *mt_filter = NULL;
             int mt_before_ = mt_failures; \
             test_fn(); \
             fflush(NULL); \
+            MT_GCOV_DUMP(); \
             _exit(mt_failures == mt_before_ ? EXIT_SUCCESS : EXIT_FAILURE); \
         } else if (waitpid(mt_pid_, &mt_status_, 0) < 0) { \
             perror("waitpid"); \
