@@ -61,6 +61,11 @@ if(BUILD_TESTING)
     add_executable(unishop_integration_tests tests/test_integration.c)
     target_link_libraries(unishop_integration_tests PRIVATE unishop)
     add_test(NAME unishop_integration_tests COMMAND unishop_integration_tests)
+
+    # Coverage-focused тесты: error paths и malformed-данные.
+    add_executable(unishop_coverage_tests tests/test_coverage.c)
+    target_link_libraries(unishop_coverage_tests PRIVATE unishop)
+    add_test(NAME unishop_coverage_tests COMMAND unishop_coverage_tests)
 endif()
 
 if(BUILD_FUZZERS)
