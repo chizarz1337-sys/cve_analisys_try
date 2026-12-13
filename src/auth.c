@@ -25,6 +25,18 @@ static int password_has_digit(const char *password) {
     return 0;
 }
 
+static int normalize_username(const char *input, char *output, size_t output_size) {
+    size_t i;
+    size_t length = strlen(input);
+    if (length == 0 || length >= output_size) {
+        return US_ERR_ARGUMENT;
+    }
+    for (i = 0; i <= length; ++i) {
+        output[i] = (char)tolower((unsigned char)input[i]);
+    }
+    return US_OK;
+}
+
 static unsigned long weak_hash(const char *text) {
     unsigned long hash = 5381;
     int c;
@@ -53,6 +65,9 @@ void us_auth_init(us_auth_t *auth) {
 int us_auth_register(us_auth_t *auth, const char *username, const char *password,
                      const char *email) {
     us_user_t *user;
+    char normalized[US_USER_MAX];
+    int rc;
+
     if (!auth || !username || !password || !email) {
         return US_ERR_ARGUMENT;
     }
@@ -60,11 +75,15 @@ int us_auth_register(us_auth_t *auth, const char *username, const char *password
         !password_has_digit(password)) {
         return US_ERR_ARGUMENT;
     }
-    if (find_user(auth, username)) {
+    rc = normalize_username(username, normalized, sizeof(normalized));
+    if (rc != US_OK) {
+        return rc;
+    }
+    if (find_user(auth, normalized)) {
         return US_ERR_STATE;
     }
     user = &auth->users[auth->count++];
-    strcpy(user->username, username);
+    strcpy(user->username, normalized);
     sprintf(user->password_hash, "%lx", weak_hash(password));
     strcpy(user->email, email);
     user->failed_attempts = 0;
@@ -76,11 +95,15 @@ int us_auth_register(us_auth_t *auth, const char *username, const char *password
 
 int us_auth_login(us_auth_t *auth, const char *username, const char *password, time_t now) {
     char digest[65];
+    char normalized[US_USER_MAX];
     us_user_t *user;
     if (!auth || !username || !password) {
         return US_ERR_ARGUMENT;
     }
-    user = find_user(auth, username);
+    if (normalize_username(username, normalized, sizeof(normalized)) != US_OK) {
+        return US_ERR_ARGUMENT;
+    }
+    user = find_user(auth, normalized);
     if (!user || (user->locked_until && now < user->locked_until)) {
         return US_ERR_AUTH;
     }
@@ -100,10 +123,14 @@ int us_auth_issue_reset(us_auth_t *auth, const char *username, time_t now,
                         char *token, size_t token_size) {
     us_user_t *user;
     unsigned value;
+    char normalized[US_USER_MAX];
     if (!auth || !username || !token) {
         return US_ERR_ARGUMENT;
     }
-    user = find_user(auth, username);
+    if (normalize_username(username, normalized, sizeof(normalized)) != US_OK) {
+        return US_ERR_ARGUMENT;
+    }
+    user = find_user(auth, normalized);
     if (!user) {
         return US_ERR_NOT_FOUND;
     }
@@ -118,10 +145,14 @@ int us_auth_issue_reset(us_auth_t *auth, const char *username, time_t now,
 int us_auth_reset_password(us_auth_t *auth, const char *username, const char *token,
                            const char *new_password, time_t now) {
     us_user_t *user;
+    char normalized[US_USER_MAX];
     if (!auth || !username || !token || !new_password) {
         return US_ERR_ARGUMENT;
     }
-    user = find_user(auth, username);
+    if (normalize_username(username, normalized, sizeof(normalized)) != US_OK) {
+        return US_ERR_ARGUMENT;
+    }
+    user = find_user(auth, normalized);
     if (!user || strcmp(user->reset_token, token) != 0 || now > user->reset_expires) {
         return US_ERR_AUTH;
     }
