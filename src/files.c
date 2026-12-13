@@ -4,6 +4,32 @@
 #include <stdlib.h>
 #include <string.h>
 
+static int csv_field_needs_quotes(const char *value) {
+    return strpbrk(value, ",\"\r\n") != NULL;
+}
+
+static void write_csv_field(FILE *file, const char *value) {
+    const char *prefix = "";
+    size_t i;
+
+    if (value[0] == '=' || value[0] == '+' || value[0] == '-' || value[0] == '@') {
+        prefix = "'";
+    }
+    if (prefix[0] != '\0' || csv_field_needs_quotes(value)) {
+        fputc('"', file);
+        fputs(prefix, file);
+        for (i = 0; value[i] != '\0'; ++i) {
+            if (value[i] == '"') {
+                fputc('"', file);
+            }
+            fputc(value[i], file);
+        }
+        fputc('"', file);
+    } else {
+        fputs(value, file);
+    }
+}
+
 int us_export_csv(const us_repository_t *repo, const char *directory, const char *filename) {
     char path[128];
     FILE *file;
@@ -18,8 +44,10 @@ int us_export_csv(const us_repository_t *repo, const char *directory, const char
     }
     fputs("sku,name,price_cents,stock\n", file);
     for (i = 0; i < repo->count; ++i) {
-        fprintf(file, "%s,%s,%lld,%d\n", repo->products[i].sku,
-                repo->products[i].name, (long long)repo->products[i].price_cents,
+        write_csv_field(file, repo->products[i].sku);
+        fputc(',', file);
+        write_csv_field(file, repo->products[i].name);
+        fprintf(file, ",%lld,%d\n", (long long)repo->products[i].price_cents,
                 repo->products[i].stock);
     }
     fclose(file);
