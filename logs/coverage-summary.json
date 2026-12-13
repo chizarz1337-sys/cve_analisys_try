@@ -5,38 +5,38 @@
         {
             "filename": "src/auth.c",
             "line_total": 97,
-            "line_covered": 87,
-            "line_percent": 89.7,
+            "line_covered": 97,
+            "line_percent": 100.0,
             "function_total": 10,
             "function_covered": 10,
             "function_percent": 100.0,
             "branch_total": 86,
-            "branch_covered": 62,
-            "branch_percent": 72.1
+            "branch_covered": 86,
+            "branch_percent": 100.0
         },
         {
             "filename": "src/cart.c",
             "line_total": 38,
-            "line_covered": 26,
-            "line_percent": 68.4,
+            "line_covered": 28,
+            "line_percent": 73.7,
             "function_total": 5,
             "function_covered": 4,
             "function_percent": 80.0,
             "branch_total": 28,
-            "branch_covered": 14,
-            "branch_percent": 50.0
+            "branch_covered": 20,
+            "branch_percent": 71.4
         },
         {
             "filename": "src/files.c",
             "line_total": 66,
-            "line_covered": 57,
-            "line_percent": 86.4,
+            "line_covered": 62,
+            "line_percent": 93.9,
             "function_total": 5,
             "function_covered": 5,
             "function_percent": 100.0,
             "branch_total": 62,
-            "branch_covered": 41,
-            "branch_percent": 66.1
+            "branch_covered": 56,
+            "branch_percent": 90.3
         },
         {
             "filename": "src/main.c",
@@ -53,14 +53,14 @@
         {
             "filename": "src/order.c",
             "line_total": 43,
-            "line_covered": 38,
-            "line_percent": 88.4,
+            "line_covered": 42,
+            "line_percent": 97.7,
             "function_total": 4,
             "function_covered": 4,
             "function_percent": 100.0,
             "branch_total": 28,
-            "branch_covered": 21,
-            "branch_percent": 75.0
+            "branch_covered": 27,
+            "branch_percent": 96.4
         },
         {
             "filename": "src/pricing.c",
@@ -71,8 +71,8 @@
             "function_covered": 2,
             "function_percent": 100.0,
             "branch_total": 22,
-            "branch_covered": 20,
-            "branch_percent": 90.9
+            "branch_covered": 22,
+            "branch_percent": 100.0
         },
         {
             "filename": "src/product.c",
@@ -83,29 +83,29 @@
             "function_covered": 4,
             "function_percent": 100.0,
             "branch_total": 36,
-            "branch_covered": 32,
-            "branch_percent": 88.9
+            "branch_covered": 36,
+            "branch_percent": 100.0
         },
         {
             "filename": "src/storage.c",
             "line_total": 114,
-            "line_covered": 99,
-            "line_percent": 86.8,
+            "line_covered": 113,
+            "line_percent": 99.1,
             "function_total": 8,
             "function_covered": 8,
             "function_percent": 100.0,
             "branch_total": 116,
-            "branch_covered": 70,
-            "branch_percent": 60.3
+            "branch_covered": 98,
+            "branch_percent": 84.5
         }
     ],
     "line_total": 424,
-    "line_covered": 364,
-    "line_percent": 85.8,
+    "line_covered": 399,
+    "line_percent": 94.1,
     "function_total": 39,
     "function_covered": 37,
     "function_percent": 94.9,
     "branch_total": 380,
-    "branch_covered": 260,
-    "branch_percent": 68.4
+    "branch_covered": 345,
+    "branch_percent": 90.8
 }
