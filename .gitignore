@@ -2,4 +2,4 @@
 *.md
 build*/
 coverage/
-corpus/
+/corpus/
