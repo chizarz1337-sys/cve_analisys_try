@@ -5,6 +5,7 @@
 int us_order_create(us_order_t *order, unsigned id, const char *username,
                     us_cart_t *cart, const char *coupon, int vip, int tax_basis_points) {
     size_t i;
+    size_t reserved = 0;
     int rc;
     if (!order || !username || !cart) {
         return US_ERR_ARGUMENT;
@@ -12,8 +13,13 @@ int us_order_create(us_order_t *order, unsigned id, const char *username,
     for (i = 0; i < cart->count; ++i) {
         rc = us_product_reserve(cart->lines[i].product, cart->lines[i].quantity);
         if (rc != US_OK) {
+            size_t j;
+            for (j = 0; j < reserved; ++j) {
+                us_product_release(cart->lines[j].product, cart->lines[j].quantity);
+            }
             return rc;
         }
+        reserved++;
     }
     rc = us_calculate_total(cart, coupon, vip, tax_basis_points, &order->price);
     if (rc != US_OK) {
