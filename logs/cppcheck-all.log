@@ -1,0 +1,84 @@
+Checking src/auth.c ...
+1/8 files checked 23% done
+Checking src/cart.c ...
+2/8 files checked 31% done
+Checking src/files.c ...
+src/files.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+src/files.c:13:12: style: The scope of the variable 'i' can be reduced. [variableScope]
+    size_t i;
+           ^
+3/8 files checked 46% done
+Checking src/main.c ...
+4/8 files checked 49% done
+Checking src/order.c ...
+5/8 files checked 58% done
+Checking src/pricing.c ...
+6/8 files checked 64% done
+Checking src/product.c ...
+src/product.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+7/8 files checked 72% done
+Checking src/storage.c ...
+src/storage.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+8/8 files checked 100% done
+src/auth.c:59:6: style: The function 'us_auth_init' is never used. [unusedFunction]
+void us_auth_init(us_auth_t *auth) {
+     ^
+src/auth.c:65:5: style: The function 'us_auth_register' is never used. [unusedFunction]
+int us_auth_register(us_auth_t *auth, const char *username, const char *password,
+    ^
+src/auth.c:96:5: style: The function 'us_auth_login' is never used. [unusedFunction]
+int us_auth_login(us_auth_t *auth, const char *username, const char *password, time_t now) {
+    ^
+src/auth.c:124:5: style: The function 'us_auth_issue_reset' is never used. [unusedFunction]
+int us_auth_issue_reset(us_auth_t *auth, const char *username, time_t now,
+    ^
+src/auth.c:151:5: style: The function 'us_auth_reset_password' is never used. [unusedFunction]
+int us_auth_reset_password(us_auth_t *auth, const char *username, const char *token,
+    ^
+src/cart.c:31:5: style: The function 'us_cart_remove' is never used. [unusedFunction]
+int us_cart_remove(us_cart_t *cart, const char *sku) {
+    ^
+src/files.c:33:5: style: The function 'us_export_csv' is never used. [unusedFunction]
+int us_export_csv(const us_repository_t *repo, const char *directory, const char *filename) {
+    ^
+src/files.c:61:5: style: The function 'us_backup_file' is never used. [unusedFunction]
+int us_backup_file(const char *source, const char *destination) {
+    ^
+src/files.c:96:5: style: The function 'us_parse_product_line' is never used. [unusedFunction]
+int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *product) {
+    ^
+src/order.c:36:5: style: The function 'us_order_pay' is never used. [unusedFunction]
+int us_order_pay(us_order_t *order) {
+    ^
+src/order.c:47:5: style: The function 'us_order_ship' is never used. [unusedFunction]
+int us_order_ship(us_order_t *order) {
+    ^
+src/order.c:58:5: style: The function 'us_order_cancel' is never used. [unusedFunction]
+int us_order_cancel(us_order_t *order) {
+    ^
+src/storage.c:24:5: style: The function 'us_repository_put' is never used. [unusedFunction]
+int us_repository_put(us_repository_t *repo, const us_product_t *product) {
+    ^
+src/storage.c:51:8: style: The function 'us_repository_search' is never used. [unusedFunction]
+size_t us_repository_search(const us_repository_t *repo, const char *text,
+       ^
+src/storage.c:69:5: style: The function 'us_repository_save' is never used. [unusedFunction]
+int us_repository_save(const us_repository_t *repo, const char *path) {
+    ^
+src/storage.c:120:5: style: The function 'us_repository_load' is never used. [unusedFunction]
+int us_repository_load(us_repository_t *repo, const char *path) {
+    ^
+src/storage.c:18:6: style: The function 'us_repository_init' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void us_repository_init(us_repository_t *repo) {
+     ^
+src/storage.c:38:15: style: The function 'us_repository_find' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+us_product_t *us_repository_find(us_repository_t *repo, const char *sku) {
+              ^
+nofile:0:0: information: Active checkers: 121/189 (use --checkers-report=<filename> to see details) [checkersReport]
+

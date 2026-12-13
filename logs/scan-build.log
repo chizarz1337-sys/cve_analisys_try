@@ -1,0 +1,31 @@
+scan-build: Using '/usr/bin/clang-22' for static analysis
+[  5%] Building C object CMakeFiles/unishop.dir/src/product.c.o
+[ 10%] Building C object CMakeFiles/unishop.dir/src/cart.c.o
+[ 15%] Building C object CMakeFiles/unishop.dir/src/pricing.c.o
+[ 20%] Building C object CMakeFiles/unishop.dir/src/auth.c.o
+[ 25%] Building C object CMakeFiles/unishop.dir/src/order.c.o
+[ 30%] Building C object CMakeFiles/unishop.dir/src/storage.c.o
+[ 35%] Building C object CMakeFiles/unishop.dir/src/files.c.o
+[ 40%] Linking C static library libunishop.a
+[ 40%] Built target unishop
+[ 45%] Building C object CMakeFiles/unishop_cli.dir/src/main.c.o
+[ 50%] Linking C executable unishop_cli
+[ 50%] Built target unishop_cli
+[ 55%] Building C object CMakeFiles/unishop_tests.dir/tests/test_main.c.o
+[ 60%] Linking C executable unishop_tests
+[ 60%] Built target unishop_tests
+[ 65%] Building C object CMakeFiles/unishop_spec_tests.dir/tests/test_spec.c.o
+[ 70%] Linking C executable unishop_spec_tests
+[ 70%] Built target unishop_spec_tests
+[ 75%] Building C object CMakeFiles/unishop_table_tests.dir/tests/test_table.c.o
+[ 80%] Linking C executable unishop_table_tests
+[ 80%] Built target unishop_table_tests
+[ 85%] Building C object CMakeFiles/unishop_integration_tests.dir/tests/test_integration.c.o
+[ 90%] Linking C executable unishop_integration_tests
+[ 90%] Built target unishop_integration_tests
+[ 95%] Building C object CMakeFiles/unishop_coverage_tests.dir/tests/test_coverage.c.o
+[100%] Linking C executable unishop_coverage_tests
+[100%] Built target unishop_coverage_tests
+scan-build: Analysis run complete.
+scan-build: Removing directory '/home/abubachirtrachov/Documents/cve_analisys_try/logs/scan-build/2026-12-14-014808-103432-1' because it contains no reports.
+scan-build: No bugs found.
