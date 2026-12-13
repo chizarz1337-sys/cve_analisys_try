@@ -14,7 +14,7 @@ if(ENABLE_COVERAGE)
     add_compile_definitions(UNISHOP_COVERAGE=1)
 endif()
 
-add_library(unishop
+set(UNISHOP_SOURCES
     src/product.c
     src/cart.c
     src/pricing.c
@@ -23,6 +23,8 @@ add_library(unishop
     src/storage.c
     src/files.c
 )
+
+add_library(unishop ${UNISHOP_SOURCES})
 target_include_directories(unishop PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_options(unishop PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
 target_link_libraries(unishop PUBLIC m)
@@ -72,8 +74,22 @@ if(BUILD_FUZZERS)
     if(NOT CMAKE_C_COMPILER_ID MATCHES "Clang")
         message(FATAL_ERROR "BUILD_FUZZERS requires Clang")
     endif()
+
+    # Отдельная инструментированная библиотека: SanitizerCoverage + ASan/UBSan
+    # должны быть во всех объектах, которые видит libFuzzer. Обычная unishop
+    # остаётся без фаззерных флагов, чтобы CLI и тесты линковались как раньше.
+    add_library(unishop_fuzz STATIC ${UNISHOP_SOURCES})
+    target_include_directories(unishop_fuzz PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+    target_compile_options(unishop_fuzz PRIVATE
+        -Wall -Wextra -Wpedantic -Wconversion -Wshadow
+        -g -O1 -fno-omit-frame-pointer
+        -fsanitize=fuzzer-no-link,address,undefined)
+    target_link_libraries(unishop_fuzz PUBLIC m)
+
     add_executable(fuzz_import fuzz/fuzz_import.c)
-    target_link_libraries(fuzz_import PRIVATE unishop)
-    target_compile_options(fuzz_import PRIVATE -g -O1 -fsanitize=fuzzer,address,undefined)
-    target_link_options(fuzz_import PRIVATE -fsanitize=fuzzer,address,undefined)
+    target_link_libraries(fuzz_import PRIVATE unishop_fuzz)
+    target_compile_options(fuzz_import PRIVATE
+        -g -O1 -fno-omit-frame-pointer -fsanitize=fuzzer,address,undefined)
+    target_link_options(fuzz_import PRIVATE
+        -fsanitize=fuzzer,address,undefined)
 endif()
