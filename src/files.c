@@ -44,6 +44,9 @@ int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *produc
     if (!data || !product) {
         return US_ERR_ARGUMENT;
     }
+    if (size >= sizeof(buffer)) {
+        return US_ERR_FORMAT;
+    }
     memcpy(buffer, data, size);
     buffer[size] = '\0';
     if (sscanf(buffer, "%15[^,],%63[^,],%lld,%d", sku, name, &price, &stock) != 4) {
