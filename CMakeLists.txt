@@ -52,6 +52,11 @@ if(BUILD_TESTING)
     add_executable(unishop_table_tests tests/test_table.c)
     target_link_libraries(unishop_table_tests PRIVATE unishop)
     add_test(NAME unishop_table_tests COMMAND unishop_table_tests)
+
+    # 6 интеграционных сценариев: сквозные цепочки модулей.
+    add_executable(unishop_integration_tests tests/test_integration.c)
+    target_link_libraries(unishop_integration_tests PRIVATE unishop)
+    add_test(NAME unishop_integration_tests COMMAND unishop_integration_tests)
 endif()
 
 if(BUILD_FUZZERS)
