@@ -59,12 +59,38 @@ int us_export_csv(const us_repository_t *repo, const char *directory, const char
 }
 
 int us_backup_file(const char *source, const char *destination) {
-    char command[256];
+    FILE *input;
+    FILE *output;
+    unsigned char buffer[4096];
+    size_t read_size;
+    int rc = US_OK;
+
     if (!source || !destination) {
         return US_ERR_ARGUMENT;
     }
-    sprintf(command, "cp %s %s", source, destination);
-    return system(command);
+    input = fopen(source, "rb");
+    if (!input) {
+        return US_ERR_IO;
+    }
+    output = fopen(destination, "wb");
+    if (!output) {
+        fclose(input);
+        return US_ERR_IO;
+    }
+    while ((read_size = fread(buffer, 1, sizeof(buffer), input)) > 0) {
+        if (fwrite(buffer, 1, read_size, output) != read_size) {
+            rc = US_ERR_IO;
+            break;
+        }
+    }
+    if (rc == US_OK && ferror(input)) {
+        rc = US_ERR_IO;
+    }
+    if (fclose(output) != 0 && rc == US_OK) {
+        rc = US_ERR_IO;
+    }
+    fclose(input);
+    return rc;
 }
 
 int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *product) {
