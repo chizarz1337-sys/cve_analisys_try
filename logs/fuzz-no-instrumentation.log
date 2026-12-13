@@ -1,0 +1,32 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3637592754
+INFO: Loaded 1 modules   (9 inline 8-bit counters): 9 [0x61e000, 0x61e009), 
+INFO: Loaded 1 PC tables (9 PCs): 9 [0x5d7340,0x5d73d0), 
+INFO:       14 files found in corpus
+INFO: seed corpus: files: 14 min: 4b max: 43b total: 262b rss: 32Mb
+#15	INITED cov: 3 ft: 3 corp: 2/22b exec/s: 0 rss: 33Mb
+#42	REDUCE cov: 3 ft: 3 corp: 2/20b lim: 18 exec/s: 0 rss: 33Mb L: 2/18 MS: 2 ChangeByte-EraseBytes-
+#44	REDUCE cov: 3 ft: 3 corp: 2/19b lim: 18 exec/s: 0 rss: 33Mb L: 1/18 MS: 2 CopyPart-EraseBytes-
+#128	REDUCE cov: 3 ft: 3 corp: 2/14b lim: 18 exec/s: 0 rss: 33Mb L: 13/13 MS: 4 ShuffleBytes-ChangeASCIIInt-ChangeBinInt-EraseBytes-
+#527	REDUCE cov: 3 ft: 3 corp: 2/13b lim: 18 exec/s: 0 rss: 33Mb L: 12/12 MS: 4 ChangeByte-ChangeByte-EraseBytes-CrossOver-
+#823	REDUCE cov: 3 ft: 3 corp: 2/12b lim: 18 exec/s: 0 rss: 33Mb L: 11/11 MS: 1 EraseBytes-
+#922	REDUCE cov: 3 ft: 3 corp: 2/11b lim: 18 exec/s: 0 rss: 33Mb L: 10/10 MS: 4 ChangeASCIIInt-ChangeASCIIInt-ChangeASCIIInt-EraseBytes-
+#1300	REDUCE cov: 3 ft: 3 corp: 2/10b lim: 18 exec/s: 0 rss: 34Mb L: 9/9 MS: 3 ChangeBit-ChangeBit-EraseBytes-
+#1321	REDUCE cov: 3 ft: 3 corp: 2/9b lim: 18 exec/s: 0 rss: 34Mb L: 8/8 MS: 1 EraseBytes-
+#7337	REDUCE cov: 3 ft: 3 corp: 2/8b lim: 76 exec/s: 0 rss: 35Mb L: 7/7 MS: 1 EraseBytes-
+#4194304	pulse  cov: 3 ft: 3 corp: 2/8b lim: 256 exec/s: 2097152 rss: 339Mb
+#8388608	pulse  cov: 3 ft: 3 corp: 2/8b lim: 256 exec/s: 1677721 rss: 586Mb
+#16777216	pulse  cov: 3 ft: 3 corp: 2/8b lim: 256 exec/s: 1525201 rss: 589Mb
+#33554432	pulse  cov: 3 ft: 3 corp: 2/8b lim: 256 exec/s: 1525201 rss: 589Mb
+#67108864	pulse  cov: 3 ft: 3 corp: 2/8b lim: 256 exec/s: 1525201 rss: 589Mb
+#134217728	pulse  cov: 3 ft: 3 corp: 2/8b lim: 256 exec/s: 1525201 rss: 590Mb
+#268435456	pulse  cov: 3 ft: 3 corp: 2/8b lim: 256 exec/s: 1516584 rss: 590Mb
+#536870912	pulse  cov: 3 ft: 3 corp: 2/8b lim: 256 exec/s: 1516584 rss: 590Mb
+#1073741824	pulse  cov: 3 ft: 3 corp: 2/8b lim: 256 exec/s: 1516584 rss: 591Mb
+#1363491493	DONE   cov: 3 ft: 3 corp: 2/8b lim: 256 exec/s: 1513309 rss: 591Mb
+Done 1363491493 runs in 901 second(s)
+stat::number_of_executed_units: 1363491493
+stat::average_exec_per_sec:     1513309
+stat::new_units_added:          9
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              591

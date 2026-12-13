@@ -1,0 +1,23 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 938691491
+INFO: Loaded 1 modules   (178 inline 8-bit counters): 178 [0x620580, 0x620632), 
+INFO: Loaded 1 PC tables (178 PCs): 178 [0x5d87b8,0x5d92d8), 
+INFO:       62 files found in corpus
+INFO: seed corpus: files: 62 min: 1b max: 96b total: 883b rss: 32Mb
+#63	INITED cov: 39 ft: 105 corp: 22/293b exec/s: 0 rss: 34Mb
+#4194304	pulse  cov: 39 ft: 105 corp: 22/293b lim: 256 exec/s: 1398101 rss: 367Mb
+#8388608	pulse  cov: 39 ft: 105 corp: 22/293b lim: 256 exec/s: 1198372 rss: 537Mb
+#16777216	pulse  cov: 39 ft: 105 corp: 22/293b lim: 256 exec/s: 1198372 rss: 539Mb
+#33554432	pulse  cov: 39 ft: 105 corp: 22/293b lim: 256 exec/s: 1157049 rss: 539Mb
+#67108864	pulse  cov: 39 ft: 105 corp: 22/293b lim: 256 exec/s: 1137438 rss: 539Mb
+#134217728	pulse  cov: 39 ft: 105 corp: 22/293b lim: 256 exec/s: 1147160 rss: 539Mb
+#268435456	pulse  cov: 39 ft: 105 corp: 22/293b lim: 256 exec/s: 1147160 rss: 539Mb
+#536870912	pulse  cov: 39 ft: 105 corp: 22/293b lim: 256 exec/s: 1144714 rss: 539Mb
+#1073741824	pulse  cov: 39 ft: 105 corp: 22/293b lim: 256 exec/s: 1144714 rss: 540Mb
+#1099266608	DONE   cov: 39 ft: 105 corp: 22/293b lim: 256 exec/s: 1143877 rss: 540Mb
+Done 1099266608 runs in 961 second(s)
+stat::number_of_executed_units: 1099266608
+stat::average_exec_per_sec:     1143877
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              540
