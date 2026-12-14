@@ -68,6 +68,11 @@ if(BUILD_TESTING)
     add_executable(unishop_coverage_tests tests/test_coverage.c)
     target_link_libraries(unishop_coverage_tests PRIVATE unishop)
     add_test(NAME unishop_coverage_tests COMMAND unishop_coverage_tests)
+
+    # Тесты, усиливающие набор под выживших мутантов Mull.
+    add_executable(unishop_mutation_tests tests/test_mutation.c)
+    target_link_libraries(unishop_mutation_tests PRIVATE unishop)
+    add_test(NAME unishop_mutation_tests COMMAND unishop_mutation_tests)
 endif()
 
 if(BUILD_FUZZERS)
