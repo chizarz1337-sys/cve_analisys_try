@@ -1,0 +1,75 @@
+==188098== Memcheck, a memory error detector
+==188098== Copyright (C) 2002-2026, and GNU GPL'd, by Julian Seward et al.
+==188098== Using Valgrind-3.27.1 and LibVEX; rerun with -h for copyright info
+==188098== Command: ./build/unishop_integration_tests
+==188098== 
+==188103== 
+==188103== HEAP SUMMARY:
+==188103==     in use at exit: 0 bytes in 0 blocks
+==188103==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==188103== 
+==188103== All heap blocks were freed -- no leaks are possible
+==188103== 
+==188103== For lists of detected and suppressed errors, rerun with: -s
+==188103== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_integration_checkout_happy_path
+==188104== 
+==188104== HEAP SUMMARY:
+==188104==     in use at exit: 0 bytes in 0 blocks
+==188104==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188104== 
+==188104== All heap blocks were freed -- no leaks are possible
+==188104== 
+==188104== For lists of detected and suppressed errors, rerun with: -s
+==188104== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_integration_totals_with_tax
+==188105== 
+==188105== HEAP SUMMARY:
+==188105==     in use at exit: 0 bytes in 0 blocks
+==188105==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188105== 
+==188105== All heap blocks were freed -- no leaks are possible
+==188105== 
+==188105== For lists of detected and suppressed errors, rerun with: -s
+==188105== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_integration_rollback_and_retry
+==188106== 
+==188106== HEAP SUMMARY:
+==188106==     in use at exit: 0 bytes in 0 blocks
+==188106==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188106== 
+==188106== All heap blocks were freed -- no leaks are possible
+==188106== 
+==188106== For lists of detected and suppressed errors, rerun with: -s
+==188106== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_integration_snapshot_and_cancel
+==188110== 
+==188110== HEAP SUMMARY:
+==188110==     in use at exit: 0 bytes in 0 blocks
+==188110==   total heap usage: 9 allocs, 9 frees, 22,368 bytes allocated
+==188110== 
+==188110== All heap blocks were freed -- no leaks are possible
+==188110== 
+==188110== For lists of detected and suppressed errors, rerun with: -s
+==188110== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_integration_repository_roundtrip
+==188111== 
+==188111== HEAP SUMMARY:
+==188111==     in use at exit: 0 bytes in 0 blocks
+==188111==   total heap usage: 13 allocs, 13 frees, 31,504 bytes allocated
+==188111== 
+==188111== All heap blocks were freed -- no leaks are possible
+==188111== 
+==188111== For lists of detected and suppressed errors, rerun with: -s
+==188111== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_integration_export_parse_backup
+6 tests, 0 failures
+==188098== 
+==188098== HEAP SUMMARY:
+==188098==     in use at exit: 0 bytes in 0 blocks
+==188098==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188098== 
+==188098== All heap blocks were freed -- no leaks are possible
+==188098== 
+==188098== For lists of detected and suppressed errors, rerun with: -s
+==188098== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

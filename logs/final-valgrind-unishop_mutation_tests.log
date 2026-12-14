@@ -1,0 +1,115 @@
+==188125== Memcheck, a memory error detector
+==188125== Copyright (C) 2002-2026, and GNU GPL'd, by Julian Seward et al.
+==188125== Using Valgrind-3.27.1 and LibVEX; rerun with -h for copyright info
+==188125== Command: ./build/unishop_mutation_tests
+==188125== 
+==188130== 
+==188130== HEAP SUMMARY:
+==188130==     in use at exit: 0 bytes in 0 blocks
+==188130==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==188130== 
+==188130== All heap blocks were freed -- no leaks are possible
+==188130== 
+==188130== For lists of detected and suppressed errors, rerun with: -s
+==188130== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_mutation_auth_username_length
+==188131== 
+==188131== HEAP SUMMARY:
+==188131==     in use at exit: 0 bytes in 0 blocks
+==188131==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188131== 
+==188131== All heap blocks were freed -- no leaks are possible
+==188131== 
+==188131== For lists of detected and suppressed errors, rerun with: -s
+==188131== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_mutation_auth_reset_expiry_boundary
+==188132== 
+==188132== HEAP SUMMARY:
+==188132==     in use at exit: 0 bytes in 0 blocks
+==188132==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188132== 
+==188132== All heap blocks were freed -- no leaks are possible
+==188132== 
+==188132== For lists of detected and suppressed errors, rerun with: -s
+==188132== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_mutation_auth_second_user_lookup
+==188133== 
+==188133== HEAP SUMMARY:
+==188133==     in use at exit: 0 bytes in 0 blocks
+==188133==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188133== 
+==188133== All heap blocks were freed -- no leaks are possible
+==188133== 
+==188133== For lists of detected and suppressed errors, rerun with: -s
+==188133== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_mutation_cart_readd_with_two_lines
+==188134== 
+==188134== HEAP SUMMARY:
+==188134==     in use at exit: 0 bytes in 0 blocks
+==188134==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188134== 
+==188134== All heap blocks were freed -- no leaks are possible
+==188134== 
+==188134== For lists of detected and suppressed errors, rerun with: -s
+==188134== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_mutation_cart_remove_positions
+==188135== 
+==188135== HEAP SUMMARY:
+==188135==     in use at exit: 0 bytes in 0 blocks
+==188135==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188135== 
+==188135== All heap blocks were freed -- no leaks are possible
+==188135== 
+==188135== For lists of detected and suppressed errors, rerun with: -s
+==188135== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_mutation_order_rollback_two_lines
+==188136== 
+==188136== HEAP SUMMARY:
+==188136==     in use at exit: 0 bytes in 0 blocks
+==188136==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188136== 
+==188136== All heap blocks were freed -- no leaks are possible
+==188136== 
+==188136== For lists of detected and suppressed errors, rerun with: -s
+==188136== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_mutation_files_parse_size_boundary
+==188137== 
+==188137== HEAP SUMMARY:
+==188137==     in use at exit: 0 bytes in 0 blocks
+==188137==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188137== 
+==188137== All heap blocks were freed -- no leaks are possible
+==188137== 
+==188137== For lists of detected and suppressed errors, rerun with: -s
+==188137== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_mutation_product_sku_leading_spaces
+==188138== 
+==188138== HEAP SUMMARY:
+==188138==     in use at exit: 0 bytes in 0 blocks
+==188138==   total heap usage: 5 allocs, 5 frees, 13,232 bytes allocated
+==188138== 
+==188138== All heap blocks were freed -- no leaks are possible
+==188138== 
+==188138== For lists of detected and suppressed errors, rerun with: -s
+==188138== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_mutation_storage_max_products
+==188142== 
+==188142== HEAP SUMMARY:
+==188142==     in use at exit: 0 bytes in 0 blocks
+==188142==   total heap usage: 5 allocs, 5 frees, 13,232 bytes allocated
+==188142== 
+==188142== All heap blocks were freed -- no leaks are possible
+==188142== 
+==188142== For lists of detected and suppressed errors, rerun with: -s
+==188142== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_mutation_storage_name_length_limit
+10 tests, 0 failures
+==188125== 
+==188125== HEAP SUMMARY:
+==188125==     in use at exit: 0 bytes in 0 blocks
+==188125==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188125== 
+==188125== All heap blocks were freed -- no leaks are possible
+==188125== 
+==188125== For lists of detected and suppressed errors, rerun with: -s
+==188125== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

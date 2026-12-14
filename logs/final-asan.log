@@ -1,0 +1,17 @@
+Test project /home/abubachirtrachov/Documents/cve_analisys_try/build-san
+    Start 1: unishop_tests
+1/6 Test #1: unishop_tests ....................   Passed    0.02 sec
+    Start 2: unishop_spec_tests
+2/6 Test #2: unishop_spec_tests ...............   Passed    0.05 sec
+    Start 3: unishop_table_tests
+3/6 Test #3: unishop_table_tests ..............   Passed    0.02 sec
+    Start 4: unishop_integration_tests
+4/6 Test #4: unishop_integration_tests ........   Passed    0.02 sec
+    Start 5: unishop_coverage_tests
+5/6 Test #5: unishop_coverage_tests ...........   Passed    0.02 sec
+    Start 6: unishop_mutation_tests
+6/6 Test #6: unishop_mutation_tests ...........   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   0.15 sec

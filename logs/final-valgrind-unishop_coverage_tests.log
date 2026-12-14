@@ -1,0 +1,95 @@
+==188112== Memcheck, a memory error detector
+==188112== Copyright (C) 2002-2026, and GNU GPL'd, by Julian Seward et al.
+==188112== Using Valgrind-3.27.1 and LibVEX; rerun with -h for copyright info
+==188112== Command: ./build/unishop_coverage_tests
+==188112== 
+==188117== 
+==188117== HEAP SUMMARY:
+==188117==     in use at exit: 0 bytes in 0 blocks
+==188117==   total heap usage: 0 allocs, 0 frees, 0 bytes allocated
+==188117== 
+==188117== All heap blocks were freed -- no leaks are possible
+==188117== 
+==188117== For lists of detected and suppressed errors, rerun with: -s
+==188117== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_coverage_product_and_pricing_arguments
+==188118== 
+==188118== HEAP SUMMARY:
+==188118==     in use at exit: 0 bytes in 0 blocks
+==188118==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188118== 
+==188118== All heap blocks were freed -- no leaks are possible
+==188118== 
+==188118== For lists of detected and suppressed errors, rerun with: -s
+==188118== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_coverage_cart_arguments
+==188119== 
+==188119== HEAP SUMMARY:
+==188119==     in use at exit: 0 bytes in 0 blocks
+==188119==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188119== 
+==188119== All heap blocks were freed -- no leaks are possible
+==188119== 
+==188119== For lists of detected and suppressed errors, rerun with: -s
+==188119== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_coverage_auth_error_paths
+==188120== 
+==188120== HEAP SUMMARY:
+==188120==     in use at exit: 0 bytes in 0 blocks
+==188120==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188120== 
+==188120== All heap blocks were freed -- no leaks are possible
+==188120== 
+==188120== For lists of detected and suppressed errors, rerun with: -s
+==188120== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_coverage_order_arguments
+==188121== 
+==188121== HEAP SUMMARY:
+==188121==     in use at exit: 0 bytes in 0 blocks
+==188121==   total heap usage: 7 allocs, 7 frees, 10,552 bytes allocated
+==188121== 
+==188121== All heap blocks were freed -- no leaks are possible
+==188121== 
+==188121== For lists of detected and suppressed errors, rerun with: -s
+==188121== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_coverage_files_errors
+==188122== 
+==188122== HEAP SUMMARY:
+==188122==     in use at exit: 0 bytes in 0 blocks
+==188122==   total heap usage: 5 allocs, 5 frees, 13,232 bytes allocated
+==188122== 
+==188122== All heap blocks were freed -- no leaks are possible
+==188122== 
+==188122== For lists of detected and suppressed errors, rerun with: -s
+==188122== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_coverage_files_csv_prefixes
+==188123== 
+==188123== HEAP SUMMARY:
+==188123==     in use at exit: 0 bytes in 0 blocks
+==188123==   total heap usage: 39 allocs, 39 frees, 87,264 bytes allocated
+==188123== 
+==188123== All heap blocks were freed -- no leaks are possible
+==188123== 
+==188123== For lists of detected and suppressed errors, rerun with: -s
+==188123== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_coverage_storage_corrupted_files
+==188124== 
+==188124== HEAP SUMMARY:
+==188124==     in use at exit: 0 bytes in 0 blocks
+==188124==   total heap usage: 4 allocs, 4 frees, 9,136 bytes allocated
+==188124== 
+==188124== All heap blocks were freed -- no leaks are possible
+==188124== 
+==188124== For lists of detected and suppressed errors, rerun with: -s
+==188124== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[PASS] test_coverage_storage_operations
+8 tests, 0 failures
+==188112== 
+==188112== HEAP SUMMARY:
+==188112==     in use at exit: 0 bytes in 0 blocks
+==188112==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==188112== 
+==188112== All heap blocks were freed -- no leaks are possible
+==188112== 
+==188112== For lists of detected and suppressed errors, rerun with: -s
+==188112== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

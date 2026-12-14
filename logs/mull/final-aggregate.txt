@@ -1,0 +1,3 @@
+total  survivors  killed  killed_percent
+-----  ---------  ------  --------------
+202    23         179     88.6          
