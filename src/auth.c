@@ -101,7 +101,7 @@ int us_auth_issue_reset(us_auth_t *auth, const char *username, time_t now,
 int us_auth_reset_password(us_auth_t *auth, const char *username, const char *token,
                            const char *new_password, time_t now) {
     us_user_t *user;
-    if (!auth || !username || !token || !new_password) {
+    if (!auth || !username || !token || !new_password || strlen(new_password) < 8) {
         return US_ERR_ARGUMENT;
     }
     user = find_user(auth, username);
