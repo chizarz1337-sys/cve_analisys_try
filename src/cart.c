@@ -15,7 +15,7 @@ int us_cart_add(us_cart_t *cart, us_product_t *product, int quantity) {
     }
     for (i = 0; i < cart->count; ++i) {
         if (strcmp(cart->lines[i].product->sku, product->sku) == 0) {
-            cart->lines[i].quantity = quantity;
+            cart->lines[i].quantity += quantity;
             return US_OK;
         }
     }
