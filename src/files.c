@@ -48,17 +48,32 @@ int us_backup_file(const char *source, const char *destination) {
 }
 
 int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *product) {
-    char buffer[96];
+    char buffer[US_SKU_MAX + US_NAME_MAX + 64];
     char sku[US_SKU_MAX];
     char name[US_NAME_MAX];
     long long price;
     int stock;
+    int consumed = 0;
+    const char *rest;
     if (!data || !product) {
         return US_ERR_ARGUMENT;
     }
+    if (size >= sizeof(buffer)) {
+        return US_ERR_RANGE;
+    }
     memcpy(buffer, data, size);
     buffer[size] = '\0';
-    if (sscanf(buffer, "%15[^,],%63[^,],%lld,%d", sku, name, &price, &stock) != 4) {
+    if (sscanf(buffer, "%15[^,],%63[^,],%lld,%d%n", sku, name, &price, &stock, &consumed) != 4) {
+        return US_ERR_FORMAT;
+    }
+    if (price < 0) {
+        return US_ERR_FORMAT;
+    }
+    rest = buffer + consumed;
+    while (*rest == ' ' || *rest == '\t') {
+        rest++;
+    }
+    if (*rest != '\0') {
         return US_ERR_FORMAT;
     }
     return us_product_init(product, sku, name, price, stock);
