@@ -1,0 +1,4 @@
+gcc: gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)
+clang: clang version 22.1.8 (Fedora 22.1.8-4.fc44)
+cppcheck: Cppcheck 2.22.0
+scan-build: scan-build: unrecognized option '--version'

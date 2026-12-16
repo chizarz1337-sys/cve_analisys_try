@@ -1,0 +1,80 @@
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/coverage_extra.c:105:52: warning: If resource allocation fails, then there is a possible null pointer dereference: file [nullPointerOutOfResources]
+    bytes = fread(content, 1, sizeof(content) - 1, file);
+                                                   ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/coverage_extra.c:103:17: note: Assuming allocation function fails
+    file = fopen(destination, "rb");
+                ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/coverage_extra.c:103:17: note: Assignment 'file=fopen(destination,"rb")', assigned value is 0
+    file = fopen(destination, "rb");
+                ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/coverage_extra.c:105:52: note: Null pointer dereference
+    bytes = fread(content, 1, sizeof(content) - 1, file);
+                                                   ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/integration.c:106:38: warning: If resource allocation fails, then there is a possible null pointer dereference: file [nullPointerOutOfResources]
+    while (fgets(line, sizeof(line), file) != NULL) {
+                                     ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/integration.c:104:17: note: Assuming allocation function fails
+    file = fopen(csv_path, "rb");
+                ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/integration.c:104:17: note: Assignment 'file=fopen(csv_path,"rb")', assigned value is 0
+    file = fopen(csv_path, "rb");
+                ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/integration.c:106:38: note: Null pointer dereference
+    while (fgets(line, sizeof(line), file) != NULL) {
+                                     ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/test_framework.c:71:9: style: The scope of the variable 'i' can be reduced. [variableScope]
+    int i;
+        ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/test_framework.c:70:53: style: Parameter 'tests' can be declared as const array [constParameter]
+                           const char *filter, char tests[][64], int test_count) {
+                                                    ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_cart.c:104:5: warning: If memory allocation fails, then there is a possible null pointer dereference: cart [nullPointerOutOfMemory]
+    AI_EQ_INT(cart->count, US_CART_MAX - 1);
+    ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_cart.c:95:18: note: Assuming allocation function fails
+    cart = malloc(sizeof(*cart));
+                 ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_cart.c:95:18: note: Assignment 'cart=malloc(sizeof(*cart))', assigned value is 0
+    cart = malloc(sizeof(*cart));
+                 ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_cart.c:104:5: note: Null pointer dereference
+    AI_EQ_INT(cart->count, US_CART_MAX - 1);
+    ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_cart.c:105:5: warning: If memory allocation fails, then there is a possible null pointer dereference: cart [nullPointerOutOfMemory]
+    AI_EQ_STR(cart->lines[US_CART_MAX - 2].product->sku, "S14");
+    ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_cart.c:95:18: note: Assuming allocation function fails
+    cart = malloc(sizeof(*cart));
+                 ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_cart.c:95:18: note: Assignment 'cart=malloc(sizeof(*cart))', assigned value is 0
+    cart = malloc(sizeof(*cart));
+                 ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_cart.c:105:5: note: Null pointer dereference
+    AI_EQ_STR(cart->lines[US_CART_MAX - 2].product->sku, "S14");
+    ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_files.c:35:50: warning: If resource allocation fails, then there is a possible null pointer dereference: file [nullPointerOutOfResources]
+    bytes = fread(actual, 1, sizeof(actual) - 1, file);
+                                                 ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_files.c:33:17: note: Assuming allocation function fails
+    file = fopen(path, "rb");
+                ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_files.c:33:17: note: Assignment 'file=fopen(path,"rb")', assigned value is 0
+    file = fopen(path, "rb");
+                ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_files.c:35:50: note: Null pointer dereference
+    bytes = fread(actual, 1, sizeof(actual) - 1, file);
+                                                 ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_storage.c:25:5: warning: Either the condition 'found!=NULL' is redundant or there is possible null pointer dereference: found. [nullPointerRedundantCheck]
+    AI_EQ_STR(found->name, "Testing in C");
+    ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_storage.c:24:5: note: Assuming that condition 'found!=NULL' is not redundant
+    AI_ASSERT(found != NULL);
+    ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_storage.c:25:5: note: Null pointer dereference
+    AI_EQ_STR(found->name, "Testing in C");
+    ^
+/home/abubachirtrachov/Documents/cve_analisys_try/AI_auto/tests/unit_storage.c:13:19: style: Variable 'found' can be declared as pointer to const [constVariablePointer]
+    us_product_t *found;
+                  ^
+nofile:0:0: information: Active checkers: 121/189 (use --checkers-report=<filename> to see details) [checkersReport]
+

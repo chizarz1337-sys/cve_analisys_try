@@ -1,6 +1,9 @@
 #include "test_framework.h"
 #include "support.h"
 
+#include <stdio.h>
+#include <unistd.h>
+
 AI_TEST("unit", test_auth_register_and_login) {
     us_auth_t auth;
 
@@ -50,6 +53,34 @@ AI_TEST("unit", test_auth_login_locks_after_failures) {
     /* Account is locked for 600 seconds: even the right password must fail. */
     AI_EQ_INT(us_auth_login(&auth, "carol", "secret123", 1001), US_ERR_AUTH);
     AI_EQ_INT(us_auth_login(&auth, "carol", "secret123", 1601), US_OK);
+}
+
+AI_TEST("unit", test_auth_login_does_not_leak_password) {
+    us_auth_t auth;
+    FILE *capture;
+    char buffer[256];
+    int saved_fd;
+    size_t bytes;
+
+    us_auth_init(&auth);
+    AI_EQ_INT(us_auth_register(&auth, "harry", "secret123", "harry@example.com"), US_OK);
+    capture = tmpfile();
+    AI_ASSERT_MSG(capture != NULL, "tmpfile failed");
+    saved_fd = dup(fileno(stderr));
+    AI_ASSERT(saved_fd >= 0);
+    AI_ASSERT(dup2(fileno(capture), fileno(stderr)) >= 0);
+
+    AI_EQ_INT(us_auth_login(&auth, "harry", "LeakMe123!", 1000), US_ERR_AUTH);
+    fflush(stderr);
+    AI_ASSERT(dup2(saved_fd, fileno(stderr)) >= 0);
+    close(saved_fd);
+
+    rewind(capture);
+    bytes = fread(buffer, 1, sizeof(buffer) - 1, capture);
+    buffer[bytes] = '\0';
+    fclose(capture);
+    AI_ASSERT_MSG(strstr(buffer, "LeakMe123!") == NULL,
+                  "password was written to stderr: %s", buffer);
 }
 
 AI_TEST("unit", test_auth_reset_token_respects_buffer_size) {

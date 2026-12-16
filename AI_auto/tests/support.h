@@ -54,10 +54,4 @@ static inline int ai_guard_is_clean(const unsigned char *guard, size_t size) {
     return 1;
 }
 
-/* Adds a product line to a cart and aborts the test on unexpected failure. */
-static inline void ai_cart_push(us_cart_t *cart, us_product_t *product, int quantity) {
-    int rc = us_cart_add(cart, product, quantity);
-    (void)rc;
-}
-
 #endif /* AI_TEST_SUPPORT_H */
