@@ -44,3 +44,17 @@ AI_TEST("unit", test_files_backup_rejects_shell_injection) {
     AI_EQ_INT(us_backup_file("no_such_file;true", "/tmp/ai_unishop_backup_out"), US_ERR_ARGUMENT);
     AI_EQ_INT(us_backup_file("source", "destination;true"), US_ERR_ARGUMENT);
 }
+
+AI_TEST("unit", test_files_export_csv_rejects_long_path) {
+    us_repository_t repo;
+    char directory[160];
+    char filename[80];
+
+    us_repository_init(&repo);
+    memset(directory, 'd', sizeof(directory) - 1);
+    directory[sizeof(directory) - 1] = '\0';
+    memset(filename, 'f', sizeof(filename) - 1);
+    filename[sizeof(filename) - 1] = '\0';
+
+    AI_EQ_INT(us_export_csv(&repo, directory, filename), US_ERR_RANGE);
+}

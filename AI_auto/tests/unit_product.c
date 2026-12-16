@@ -1,6 +1,8 @@
 #include "test_framework.h"
 #include "support.h"
 
+#include <limits.h>
+
 AI_TEST("unit", test_product_init_sets_fields) {
     us_product_t product;
 
@@ -51,4 +53,12 @@ AI_TEST("unit", test_product_release_rejects_negative_quantity) {
     AI_EQ_INT(us_product_init(&product, "BOOK", "Book", 100, 5), US_OK);
     AI_EQ_INT(us_product_release(&product, -2), US_ERR_ARGUMENT);
     AI_EQ_INT(product.stock, 5);
+}
+
+AI_TEST("unit", test_product_release_rejects_stock_overflow) {
+    us_product_t product;
+
+    AI_EQ_INT(us_product_init(&product, "BOOK", "Book", 100, INT_MAX), US_OK);
+    AI_EQ_INT(us_product_release(&product, 10), US_ERR_RANGE);
+    AI_EQ_INT(product.stock, INT_MAX);
 }
