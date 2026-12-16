@@ -1,5 +1,5 @@
 *.docx
 *.md
 build*/
-coverage/
+/coverage/
 /corpus/
