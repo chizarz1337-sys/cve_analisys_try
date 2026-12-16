@@ -84,6 +84,9 @@ int us_auth_issue_reset(us_auth_t *auth, const char *username, time_t now,
     if (!auth || !username || !token) {
         return US_ERR_ARGUMENT;
     }
+    if (token_size < 9) {
+        return US_ERR_RANGE;
+    }
     user = find_user(auth, username);
     if (!user) {
         return US_ERR_NOT_FOUND;
@@ -91,8 +94,7 @@ int us_auth_issue_reset(us_auth_t *auth, const char *username, time_t now,
     value = (unsigned)rand();
     snprintf(user->reset_token, sizeof(user->reset_token), "%08x", value);
     user->reset_expires = now + 900;
-    strcpy(token, user->reset_token);
-    (void)token_size;
+    snprintf(token, token_size, "%s", user->reset_token);
     return US_OK;
 }
 
