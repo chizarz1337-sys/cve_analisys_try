@@ -7,6 +7,7 @@ set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(ENABLE_SANITIZERS "Build the tests and the library with ASan/UBSan" OFF)
+option(ENABLE_COVERAGE "Build the tests and the library with gcov instrumentation" OFF)
 
 # The library under test is the UniShop code from the repository root. The
 # AI_auto workspace only adds tests, it never copies production sources.
@@ -47,6 +48,13 @@ if(ENABLE_SANITIZERS)
     target_link_options(unishop_under_test PUBLIC -fsanitize=address,undefined)
     target_compile_options(unishop_tests_ai PRIVATE -g -fsanitize=address,undefined)
     target_link_options(unishop_tests_ai PRIVATE -fsanitize=address,undefined)
+endif()
+
+if(ENABLE_COVERAGE)
+    target_compile_options(unishop_under_test PUBLIC -O0 -g --coverage)
+    target_link_options(unishop_under_test PUBLIC --coverage)
+    target_compile_options(unishop_tests_ai PRIVATE -O0 -g --coverage)
+    target_link_options(unishop_tests_ai PRIVATE --coverage)
 endif()
 
 include(CTest)
