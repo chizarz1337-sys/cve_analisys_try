@@ -1,14 +1,18 @@
 #include "unishop/product.h"
 
+#include <stdio.h>
 #include <string.h>
 
 int us_product_init(us_product_t *product, const char *sku, const char *name,
                     int64_t price_cents, int stock) {
-    if (!product || !sku || !name || stock < 0) {
+    if (!product || !sku || !name || sku[0] == '\0' || name[0] == '\0' || stock < 0) {
         return US_ERR_ARGUMENT;
     }
-    strcpy(product->sku, sku);
-    strcpy(product->name, name);
+    if (strlen(sku) >= sizeof(product->sku) || strlen(name) >= sizeof(product->name)) {
+        return US_ERR_RANGE;
+    }
+    snprintf(product->sku, sizeof(product->sku), "%s", sku);
+    snprintf(product->name, sizeof(product->name), "%s", name);
     product->price_cents = price_cents;
     product->stock = stock;
     return US_OK;
