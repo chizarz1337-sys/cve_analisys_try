@@ -51,7 +51,12 @@ int64_t us_cart_subtotal(const us_cart_t *cart) {
         return 0;
     }
     for (i = 0; i < cart->count; ++i) {
-        total += cart->lines[i].product->price_cents * cart->lines[i].quantity;
+        int64_t line_total;
+        if (__builtin_mul_overflow(cart->lines[i].product->price_cents,
+                                   (int64_t)cart->lines[i].quantity, &line_total) ||
+            __builtin_add_overflow(total, line_total, &total)) {
+            return INT64_MAX;
+        }
     }
     return total;
 }
