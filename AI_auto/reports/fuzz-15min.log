@@ -1,0 +1,24 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 927943226
+INFO: Loaded 1 modules   (561 inline 8-bit counters): 561 [0x627828, 0x627a59), 
+INFO: Loaded 1 PC tables (561 PCs): 561 [0x5dcc30,0x5def40), 
+INFO:      725 files found in AI_auto/fuzz-corpus
+INFO: seed corpus: files: 725 min: 1b max: 4096b total: 46889b rss: 33Mb
+#726	INITED cov: 160 ft: 212 corp: 26/750b exec/s: 0 rss: 46Mb
+#2097152	pulse  cov: 160 ft: 212 corp: 26/750b lim: 4096 exec/s: 1048576 rss: 268Mb
+#4194304	pulse  cov: 160 ft: 212 corp: 26/750b lim: 4096 exec/s: 838860 rss: 492Mb
+#8388608	pulse  cov: 160 ft: 212 corp: 26/750b lim: 4096 exec/s: 838860 rss: 512Mb
+#16777216	pulse  cov: 160 ft: 212 corp: 26/750b lim: 4096 exec/s: 838860 rss: 525Mb
+#33554432	pulse  cov: 160 ft: 212 corp: 26/750b lim: 4096 exec/s: 818400 rss: 525Mb
+#67108864	pulse  cov: 160 ft: 212 corp: 26/750b lim: 4096 exec/s: 818400 rss: 525Mb
+#134217728	pulse  cov: 160 ft: 212 corp: 26/750b lim: 4096 exec/s: 808540 rss: 525Mb
+#268435456	pulse  cov: 160 ft: 212 corp: 26/750b lim: 4096 exec/s: 806112 rss: 525Mb
+#536870912	pulse  cov: 160 ft: 212 corp: 26/750b lim: 4096 exec/s: 803698 rss: 525Mb
+#723343771	DONE   cov: 160 ft: 212 corp: 26/750b lim: 4096 exec/s: 802823 rss: 525Mb
+Done 723343771 runs in 901 second(s)
+stat::number_of_executed_units: 723343771
+stat::average_exec_per_sec:     802823
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              525
+fuzz exit=0

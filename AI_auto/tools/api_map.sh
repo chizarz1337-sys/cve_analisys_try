@@ -54,4 +54,9 @@ Valgrind    : ./AI_auto/tools/run_valgrind.sh
 Coverage    : ./AI_auto/tools/run_coverage.sh AI_auto/reports/coverage-after
 Memory notes: cat AI_auto/memory_analysis.md
 Coverage md : cat AI_auto/coverage_analysis.md
+Fuzz        : python3 fuzz/gen_corpus.py AI_auto/fuzz-corpus && ./AI_auto/build-fuzz/fuzz_import AI_auto/fuzz-corpus -max_total_time=900
+Mull        : ./AI_auto/tools/run_mull.sh
+Static      : cat AI_auto/static_analysis.md
+Fuzz report : cat AI_auto/fuzz_analysis.md
+Mutation md : cat AI_auto/mutation_analysis.md
 CMDS

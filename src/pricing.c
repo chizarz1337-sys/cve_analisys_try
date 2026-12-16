@@ -22,8 +22,21 @@ int us_calculate_total(const us_cart_t *cart, const char *coupon, int vip,
         out->discount = out->subtotal;
     }
     discounted = out->subtotal - out->discount;
-    out->tax = out->subtotal * tax_basis_points / 10000;
+    {
+        int64_t tax;
+        if (__builtin_mul_overflow(out->subtotal, (int64_t)tax_basis_points, &tax)) {
+            return US_ERR_RANGE;
+        }
+        out->tax = tax / 10000;
+    }
     out->shipping = discounted > 5000 ? 0 : 499;
-    out->total = discounted + out->tax + out->shipping;
+    {
+        int64_t total;
+        if (__builtin_add_overflow(discounted, out->tax, &total) ||
+            __builtin_add_overflow(total, out->shipping, &total)) {
+            return US_ERR_RANGE;
+        }
+        out->total = total;
+    }
     return US_OK;
 }

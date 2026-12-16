@@ -157,7 +157,7 @@ cmake --build AI_auto/build -j
 Запуск тестов:
 
 ```bash
-./AI_auto/build/unishop_tests_ai                     # все 54 теста
+./AI_auto/build/unishop_tests_ai                     # все 70 тестов
 ./AI_auto/build/unishop_tests_ai --list              # список тестов
 ./AI_auto/build/unishop_tests_ai --suite unit        # только unit
 ./AI_auto/build/unishop_tests_ai --suite table       # table-driven наборы
@@ -180,6 +180,25 @@ ctest --test-dir AI_auto/build --output-on-failure   # через CTest
 
 ```bash
 ./AI_auto/tools/run_valgrind.sh                      # memcheck, --no-fork, exit 99 при ошибке
+```
+
+Фаззинг импорта (libFuzzer + ASan/UBSan, корпус и артефакты):
+
+```bash
+python3 fuzz/gen_corpus.py AI_auto/fuzz-corpus
+cmake -S . -B AI_auto/build-fuzz -DCMAKE_C_COMPILER=clang \
+      -DBUILD_FUZZERS=ON -DBUILD_TESTING=OFF -DENABLE_SANITIZERS=ON \
+      -DCMAKE_C_FLAGS="-fsanitize=fuzzer-no-link,address,undefined -g -O1"
+cmake --build AI_auto/build-fuzz -j
+./AI_auto/build-fuzz/fuzz_import AI_auto/fuzz-corpus -max_total_time=900 \
+      -timeout=5 -max_len=4096 -rss_limit_mb=1024 \
+      -artifact_prefix=AI_auto/fuzz-artifacts/
+```
+
+Мутационное тестирование Mull (контейнер `mull-dev-try`):
+
+```bash
+./AI_auto/tools/run_mull.sh
 ```
 
 Покрытие gcovr (HTML + текстовые отчёты по строкам и веткам):
