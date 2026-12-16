@@ -26,13 +26,25 @@ int us_export_csv(const us_repository_t *repo, const char *directory, const char
     return US_OK;
 }
 
+static int has_shell_metacharacters(const char *text) {
+    return strpbrk(text, " \t\r\n;&|`$<>(){}[]*?!'\"\\") != NULL;
+}
+
 int us_backup_file(const char *source, const char *destination) {
     char command[256];
+    int rc;
     if (!source || !destination) {
         return US_ERR_ARGUMENT;
     }
-    sprintf(command, "cp %s %s", source, destination);
-    return system(command);
+    if (has_shell_metacharacters(source) || has_shell_metacharacters(destination)) {
+        return US_ERR_ARGUMENT;
+    }
+    if (snprintf(command, sizeof(command), "cp -- \"%s\" \"%s\"", source, destination) >=
+        (int)sizeof(command)) {
+        return US_ERR_RANGE;
+    }
+    rc = system(command);
+    return rc == 0 ? US_OK : US_ERR_IO;
 }
 
 int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *product) {
