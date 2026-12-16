@@ -12,11 +12,19 @@ int us_order_create(us_order_t *order, unsigned id, const char *username,
     for (i = 0; i < cart->count; ++i) {
         rc = us_product_reserve(cart->lines[i].product, cart->lines[i].quantity);
         if (rc != US_OK) {
+            /* Roll back the reservations made for the previous lines. */
+            while (i > 0) {
+                i--;
+                us_product_release(cart->lines[i].product, cart->lines[i].quantity);
+            }
             return rc;
         }
     }
     rc = us_calculate_total(cart, coupon, vip, tax_basis_points, &order->price);
     if (rc != US_OK) {
+        for (i = 0; i < cart->count; ++i) {
+            us_product_release(cart->lines[i].product, cart->lines[i].quantity);
+        }
         return rc;
     }
     order->id = id;
