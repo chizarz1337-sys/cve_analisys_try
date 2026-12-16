@@ -10,7 +10,7 @@ void us_cart_init(us_cart_t *cart) {
 
 int us_cart_add(us_cart_t *cart, us_product_t *product, int quantity) {
     size_t i;
-    if (!cart || !product || quantity < 0) {
+    if (!cart || !product || quantity <= 0) {
         return US_ERR_ARGUMENT;
     }
     for (i = 0; i < cart->count; ++i) {
