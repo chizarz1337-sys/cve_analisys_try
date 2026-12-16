@@ -78,7 +78,10 @@ int us_repository_load(us_repository_t *repo, const char *path) {
     if (!file) {
         return US_ERR_IO;
     }
-    fread(repo, sizeof(*repo), 1, file);
+    if (fread(repo, sizeof(*repo), 1, file) != 1) {
+        fclose(file);
+        return US_ERR_FORMAT;
+    }
     fclose(file);
     return US_OK;
 }
