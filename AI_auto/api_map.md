@@ -157,7 +157,7 @@ cmake --build AI_auto/build -j
 Запуск тестов:
 
 ```bash
-./AI_auto/build/unishop_tests_ai                     # все 46 тестов
+./AI_auto/build/unishop_tests_ai                     # все 54 теста
 ./AI_auto/build/unishop_tests_ai --list              # список тестов
 ./AI_auto/build/unishop_tests_ai --suite unit        # только unit
 ./AI_auto/build/unishop_tests_ai --suite table       # table-driven наборы
@@ -180,6 +180,15 @@ ctest --test-dir AI_auto/build --output-on-failure   # через CTest
 
 ```bash
 ./AI_auto/tools/run_valgrind.sh                      # memcheck, --no-fork, exit 99 при ошибке
+```
+
+Покрытие gcovr (HTML + текстовые отчёты по строкам и веткам):
+
+```bash
+./AI_auto/tools/run_coverage.sh AI_auto/reports/coverage-after
+cat AI_auto/reports/coverage-after/coverage.txt
+cat AI_auto/reports/coverage-after/coverage-branches.txt
+# HTML: AI_auto/reports/coverage-after/index.html
 ```
 
 Печать карты API:

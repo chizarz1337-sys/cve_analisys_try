@@ -51,5 +51,7 @@ API map     : cat AI_auto/api_map.md && ./AI_auto/tools/api_map.sh
 Conditions  : cat AI_auto/test_conditions.md
 Sanitizers  : ./AI_auto/tools/run_sanitizers.sh
 Valgrind    : ./AI_auto/tools/run_valgrind.sh
+Coverage    : ./AI_auto/tools/run_coverage.sh AI_auto/reports/coverage-after
 Memory notes: cat AI_auto/memory_analysis.md
+Coverage md : cat AI_auto/coverage_analysis.md
 CMDS
