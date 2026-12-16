@@ -49,4 +49,7 @@ Run suite   : ./AI_auto/build/unishop_tests_ai --suite unit|table|integration|or
 List tests  : ./AI_auto/build/unishop_tests_ai --list
 API map     : cat AI_auto/api_map.md && ./AI_auto/tools/api_map.sh
 Conditions  : cat AI_auto/test_conditions.md
+Sanitizers  : ./AI_auto/tools/run_sanitizers.sh
+Valgrind    : ./AI_auto/tools/run_valgrind.sh
+Memory notes: cat AI_auto/memory_analysis.md
 CMDS

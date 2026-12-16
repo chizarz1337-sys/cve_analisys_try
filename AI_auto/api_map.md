@@ -157,7 +157,7 @@ cmake --build AI_auto/build -j
 Запуск тестов:
 
 ```bash
-./AI_auto/build/unishop_tests_ai                     # все 42 теста
+./AI_auto/build/unishop_tests_ai                     # все 46 тестов
 ./AI_auto/build/unishop_tests_ai --list              # список тестов
 ./AI_auto/build/unishop_tests_ai --suite unit        # только unit
 ./AI_auto/build/unishop_tests_ai --suite table       # table-driven наборы
@@ -171,9 +171,15 @@ ctest --test-dir AI_auto/build --output-on-failure   # через CTest
 Санитайзеры (ASan/UBSan) для тестов и библиотеки:
 
 ```bash
-cmake -S AI_auto -B AI_auto/build-san -DENABLE_SANITIZERS=ON
-cmake --build AI_auto/build-san -j
-./AI_auto/build-san/unishop_tests_ai
+# отдельная конфигурация: AI_auto/build-san, флаги -fsanitize=address,undefined
+./AI_auto/tools/run_sanitizers.sh                    # все тесты
+./AI_auto/tools/run_sanitizers.sh --suite unit       # выбор тестов как у раннера
+```
+
+Проверка памяти и утечек Valgrind:
+
+```bash
+./AI_auto/tools/run_valgrind.sh                      # memcheck, --no-fork, exit 99 при ошибке
 ```
 
 Печать карты API:
@@ -182,5 +188,9 @@ cmake --build AI_auto/build-san -j
 cat AI_auto/api_map.md
 ./AI_auto/tools/api_map.sh
 ```
+
+Формат бинарного дампа каталога: `size_t count` + `count` записей
+`us_product_t` (только инициализированные поля). Это убирает запись
+неинициализированных байтов, которую фиксировал Valgrind.
 
 Требования к тестовым условиям и классификация: `AI_auto/test_conditions.md`.
