@@ -34,6 +34,7 @@ add_executable(unishop_tests_ai
     tests/unit_auth.c
     tests/unit_storage.c
     tests/unit_files.c
+    tests/coverage_extra.c
     tests/table_driven.c
     tests/integration.c
     tests/order_transitions.c
