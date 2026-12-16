@@ -48,10 +48,12 @@ size_t us_repository_search(const us_repository_t *repo, const char *text,
     }
     for (i = 0; i < repo->count; ++i) {
         if (strstr(repo->products[i].name, text)) {
+            if (found >= capacity) {
+                break;
+            }
             results[found++] = repo->products[i];
         }
     }
-    (void)capacity;
     return found;
 }
 
