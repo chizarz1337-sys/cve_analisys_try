@@ -3,6 +3,14 @@
 #include <stdio.h>
 #include <string.h>
 
+static void copy_product(us_product_t *destination, const us_product_t *source) {
+    memset(destination, 0, sizeof(*destination));
+    snprintf(destination->sku, sizeof(destination->sku), "%s", source->sku);
+    snprintf(destination->name, sizeof(destination->name), "%s", source->name);
+    destination->price_cents = source->price_cents;
+    destination->stock = source->stock;
+}
+
 void us_repository_init(us_repository_t *repo) {
     if (repo) {
         repo->count = 0;
@@ -16,13 +24,14 @@ int us_repository_put(us_repository_t *repo, const us_product_t *product) {
     }
     existing = us_repository_find(repo, product->sku);
     if (existing) {
-        *existing = *product;
+        copy_product(existing, product);
         return US_OK;
     }
     if (repo->count >= US_PRODUCTS_MAX) {
         return US_ERR_RANGE;
     }
-    repo->products[repo->count++] = *product;
+    copy_product(&repo->products[repo->count], product);
+    repo->count++;
     return US_OK;
 }
 
@@ -59,6 +68,7 @@ size_t us_repository_search(const us_repository_t *repo, const char *text,
 
 int us_repository_save(const us_repository_t *repo, const char *path) {
     FILE *file;
+    size_t count;
     if (!repo || !path) {
         return US_ERR_ARGUMENT;
     }
@@ -66,13 +76,19 @@ int us_repository_save(const us_repository_t *repo, const char *path) {
     if (!file) {
         return US_ERR_IO;
     }
-    fwrite(repo, sizeof(*repo), 1, file);
+    count = repo->count;
+    if (fwrite(&count, sizeof(count), 1, file) != 1 ||
+        (count > 0 && fwrite(repo->products, sizeof(us_product_t), count, file) != count)) {
+        fclose(file);
+        return US_ERR_IO;
+    }
     fclose(file);
     return US_OK;
 }
 
 int us_repository_load(us_repository_t *repo, const char *path) {
     FILE *file;
+    size_t count;
     if (!repo || !path) {
         return US_ERR_ARGUMENT;
     }
@@ -80,10 +96,16 @@ int us_repository_load(us_repository_t *repo, const char *path) {
     if (!file) {
         return US_ERR_IO;
     }
-    if (fread(repo, sizeof(*repo), 1, file) != 1) {
+    if (fread(&count, sizeof(count), 1, file) != 1 || count > US_PRODUCTS_MAX) {
         fclose(file);
         return US_ERR_FORMAT;
     }
+    memset(repo, 0, sizeof(*repo));
+    if (count > 0 && fread(repo->products, sizeof(us_product_t), count, file) != count) {
+        fclose(file);
+        return US_ERR_FORMAT;
+    }
+    repo->count = count;
     fclose(file);
     return US_OK;
 }

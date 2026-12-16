@@ -12,6 +12,7 @@ int us_product_init(us_product_t *product, const char *sku, const char *name,
     if (strlen(sku) >= sizeof(product->sku) || strlen(name) >= sizeof(product->name)) {
         return US_ERR_RANGE;
     }
+    memset(product, 0, sizeof(*product));
     snprintf(product->sku, sizeof(product->sku), "%s", sku);
     snprintf(product->name, sizeof(product->name), "%s", name);
     product->price_cents = price_cents;
