@@ -8,6 +8,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(ENABLE_SANITIZERS "Build the tests and the library with ASan/UBSan" OFF)
 option(ENABLE_COVERAGE "Build the tests and the library with gcov instrumentation" OFF)
+option(ENABLE_MULL "Instrument the library for Mull mutation testing" OFF)
+set(MULL_PLUGIN "" CACHE FILEPATH "Path to the Mull IR frontend plugin")
 
 # The library under test is the UniShop code from the repository root. The
 # AI_auto workspace only adds tests, it never copies production sources.
@@ -56,6 +58,13 @@ if(ENABLE_COVERAGE)
     target_link_options(unishop_under_test PUBLIC --coverage)
     target_compile_options(unishop_tests_ai PRIVATE -O0 -g --coverage)
     target_link_options(unishop_tests_ai PRIVATE --coverage)
+endif()
+
+if(ENABLE_MULL)
+    if(NOT MULL_PLUGIN)
+        message(FATAL_ERROR "ENABLE_MULL requires -DMULL_PLUGIN=/usr/lib/mull-ir-frontend-22")
+    endif()
+    target_compile_options(unishop_under_test PRIVATE -O0 -g -fpass-plugin=${MULL_PLUGIN})
 endif()
 
 include(CTest)
