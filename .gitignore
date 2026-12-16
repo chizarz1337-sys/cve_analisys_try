@@ -1,2 +1,12 @@
 *.docx
 *.md
+fuzz/
+build-analyzer/
+build-cov/
+build-fuzz/
+build-mull/
+build-san/
+build-warn/
+build/
+corpus/
+coverage/
