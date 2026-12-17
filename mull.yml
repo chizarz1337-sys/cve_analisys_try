@@ -1,0 +1,4 @@
+includePaths:
+  - .*src/.*
+excludePaths:
+  - .*tests/.*
